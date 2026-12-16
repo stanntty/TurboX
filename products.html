@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Collection | TurboX - Official Website</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="asset/css/style.css" />
+
+    <style>
+      :root {
+        --tx-bg-primary: #070709;
+        --tx-bg-surface: #111216;
+        --tx-bg-elevated: #181a20;
+        --tx-gold: #ffc107;
+        --tx-gold-soft: rgba(255, 193, 7, 0.16);
+        --tx-border: rgba(255, 255, 255, 0.1);
+        --tx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--tx-bg-primary);
+        color: #f8f9fa;
+        overflow-x: hidden;
+      }
+
+      /* Scroll progress indicator */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, #ff9800, #ffc107, #ffe082);
+        z-index: 1080;
+        transition: width 0.12s linear;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+      }
+
+      /* Navbar glass & link underline animation */
+      .tx-navbar {
+        background: rgba(17, 18, 22, 0.85) !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--tx-border) !important;
+      }
+
+      .tx-navbar .nav-link {
+        position: relative;
+        transition: color 0.25s var(--tx-ease);
+      }
+
+      .tx-navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 2px;
+        width: 100%;
+        height: 2px;
+        background: var(--tx-gold);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s var(--tx-ease);
+      }
+
+      .tx-navbar .nav-link:hover::after,
+      .tx-navbar .nav-link.active::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      /* Hero Header with ambient radial glow */
+      .tx-hero {
+        position: relative;
+        background:
+          radial-gradient(
+            circle at 50% 10%,
+            rgba(255, 193, 7, 0.14),
+            transparent 55%
+          ),
+          linear-gradient(180deg, #121318 0%, #0b0c0f 100%);
+        border-bottom: 1px solid var(--tx-border);
+      }
+
+      .tx-hero h1 {
+        font-size: clamp(2rem, 4.5vw, 3.35rem);
+        letter-spacing: -0.02em;
+      }
+
+      .tx-hero p {
+        font-size: clamp(0.98rem, 1.5vw, 1.2rem);
+        max-width: 680px;
+      }
+
+      /* Filter pills */
+      .filter-bar {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.5rem;
+        padding-bottom: 0.4rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .filter-bar {
+          flex-wrap: wrap;
+          justify-content: center;
+          overflow-x: visible;
+        }
+      }
+
+      .filter-btn {
+        flex: 0 0 auto;
+        border-radius: 999px !important;
+        transition:
+          transform 0.25s var(--tx-ease),
+          background-color 0.25s var(--tx-ease),
+          color 0.25s var(--tx-ease),
+          box-shadow 0.25s var(--tx-ease);
+      }
+
+      .filter-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .filter-btn.active-filter {
+        box-shadow: 0 6px 20px rgba(255, 193, 7, 0.28);
+      }
+
+      /* Vehicle Card & Scroll Reveal */
+      .car-item {
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+        transition:
+          opacity 0.6s var(--tx-ease) var(--stagger, 0ms),
+          transform 0.6s var(--tx-ease) var(--stagger, 0ms);
+        will-change: transform, opacity;
+      }
+
+      .car-item.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .car-item.is-hiding {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+        pointer-events: none;
+      }
+
+      .tx-card {
+        background: linear-gradient(
+          165deg,
+          var(--tx-bg-elevated) 0%,
+          var(--tx-bg-surface) 100%
+        );
+        border: 1px solid var(--tx-border) !important;
+        border-radius: 1rem !important;
+        overflow: hidden;
+        transition:
+          transform 0.35s var(--tx-ease),
+          border-color 0.35s var(--tx-ease),
+          box-shadow 0.35s var(--tx-ease);
+      }
+
+      .tx-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(255, 193, 7, 0.45) !important;
+        box-shadow:
+          0 18px 36px rgba(0, 0, 0, 0.55),
+          0 0 24px rgba(255, 193, 7, 0.12);
+      }
+
+      .card-img-wrap {
+        position: relative;
+        height: 210px;
+        overflow: hidden;
+        background-color: #0b0c0e;
+      }
+
+      @media (min-width: 1400px) {
+        .card-img-wrap {
+          height: 220px;
+        }
+      }
+
+      .card-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s var(--tx-ease);
+      }
+
+      .tx-card:hover .card-img-wrap img {
+        transform: scale(1.07);
+      }
+
+      .card-img-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 50%,
+          rgba(17, 18, 22, 0.85) 100%
+        );
+        pointer-events: none;
+      }
+
+      .tx-badge {
+        letter-spacing: 0.03em;
+        font-size: 0.72rem;
+        padding: 0.35em 0.7em;
+        border-radius: 999px;
+      }
+
+      .tx-purchase-btn {
+        border-radius: 0.5rem;
+        transition:
+          transform 0.2s var(--tx-ease),
+          background-color 0.25s var(--tx-ease),
+          color 0.25s var(--tx-ease),
+          box-shadow 0.25s var(--tx-ease);
+      }
+
+      .tx-purchase-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(255, 193, 7, 0.3);
+      }
+
+      .tx-purchase-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* Footer links hover */
+      footer a.footer-link {
+        transition:
+          color 0.2s ease,
+          transform 0.2s ease;
+        display: inline-block;
+      }
+
+      footer a.footer-link:hover {
+        color: var(--tx-gold) !important;
+        transform: translateX(4px);
+      }
+
+      /* Reduced motion accessibility */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .car-item,
+        .tx-card,
+        .card-img-wrap img,
+        .tx-purchase-btn,
+        .filter-btn,
+        .tx-navbar .nav-link::after {
+          transition: none !important;
+          animation: none !important;
+        }
+        .car-item {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="text-light">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark tx-navbar sticky-top py-2">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand text-warning fs-3 fw-bold" href="index.html"
+          >TurboX</a
+        >
+
+        <button
+          class="navbar-toggler border-secondary"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 mx-auto gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link text-secondary" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-secondary"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                About
+              </a>
+              <ul
+                class="dropdown-menu bg-dark border-secondary shadow"
+                aria-labelledby="navbarDropdown"
+              >
+                <li>
+                  <a class="dropdown-item text-light" href="about.html"
+                    >About us</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a
+                href="products.html"
+                class="nav-link text-warning fw-bold active"
+                aria-current="page"
+                >Our products</a
+              >
+            </li>
+
+            <li class="nav-item">
+              <a href="testimonials.html" class="nav-link text-secondary"
+                >Client testimonials</a
+              >
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-secondary" href="contact.html">Contact</a>
+            </li>
+          </ul>
+
+          <form class="d-flex mt-2 mt-lg-0" role="search">
+            <input
+              id="vehicleSearchInput"
+              class="form-control me-2 bg-dark text-warning border-secondary"
+              type="search"
+              placeholder="Search fleet..."
+              aria-label="Search vehicles"
+            />
+            <button class="btn btn-outline-warning px-3" type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="tx-hero py-5">
+      <div class="container py-3 py-md-4 text-center">
+        <span
+          class="badge rounded-pill px-3 py-2 mb-3 text-warning"
+          style="
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.35);
+          "
+        >
+          150-Point Certified Fleet
+        </span>
+        <h1 class="fw-bold text-warning">
+          Explore Our Complete <span class="text-light">Vehicle Fleet</span>
+        </h1>
+        <p class="text-secondary mx-auto mt-3 mb-0">
+          Discover elite engineering, track-ready sports cars, luxury hybrids,
+          SUVs, and fully electric sedans.
+        </p>
+      </div>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section class="py-5">
+      <div class="container py-2 py-md-3">
+        <!-- Category Filter Container (populated cleanly by JS) -->
+        <div id="categoryFilterHost" class="mb-4 mb-md-5"></div>
+
+        <!-- Empty State when no cars match search/filter -->
+        <div
+          id="emptyFleetState"
+          class="text-center py-5 d-none rounded-4 border border-secondary"
+          style="background: var(--tx-bg-surface)"
+        >
+          <i class="bi bi-car-front fs-1 text-warning mb-2 d-block"></i>
+          <h4 class="text-light fw-bold">No matching vehicles found</h4>
+          <p class="text-secondary small mb-3">
+            Try clearing your search term or switching to another vehicle
+            category.
+          </p>
+          <button
+            type="button"
+            id="resetFiltersBtn"
+            class="btn btn-warning btn-sm fw-bold px-4 rounded-pill"
+          >
+            Reset Filters
+          </button>
+        </div>
+
+        <div class="row g-3 g-md-4" id="fleetGrid">
+          <!-- Product 1 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Viper GT"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Sports Car</span
+                >
+                <h5 class="card-title text-warning fw-bold">TurboX Viper GT</h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  High-performance sports car engineered for speed and ultimate
+                  track handling.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$89,900</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Blade R"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Supercar</span
+                >
+                <h5 class="card-title text-warning fw-bold">TurboX Blade R</h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Twin-turbocharged beast featuring aggressive carbon-fiber
+                  construction.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$124,500</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Apex Hybrid"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Luxury Hybrid</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Apex Hybrid
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Next-generation eco-luxury coupe combining dual electric
+                  motors with a V6.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$98,200</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Titan SUV"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Performance SUV</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Titan SUV
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Spacious interiors, all-wheel drive, and rugged off-road
+                  power.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$76,000</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Ghost RS"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Sports Coupe</span
+                >
+                <h5 class="card-title text-warning fw-bold">TurboX Ghost RS</h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Sleek matte finish with aerodynamic profiling built for
+                  midnight drives.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$92,400</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Volt EV"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Electric Sedan</span
+                >
+                <h5 class="card-title text-warning fw-bold">TurboX Volt EV</h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Zero emissions with instant torque and 500 miles of
+                  single-charge range.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$84,000</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 7 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Nebula X"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Hypercar</span
+                >
+                <h5 class="card-title text-warning fw-bold">TurboX Nebula X</h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Limited production flagship model achieving 0-60 mph in under
+                  2.2 seconds.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$210,000</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 8 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Nomad Cross"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Crossover</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Nomad Cross
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Compact crossover designed for city cruising and weekend
+                  mountain getaways.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$54,900</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 9 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Inferno Roadster"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Roadster</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Inferno Roadster
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Open-top driving thrill paired with an exhaust note that turns
+                  every head.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$115,000</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 10 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Cyclone GT"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Gran Turismo</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Cyclone GT
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Long-distance luxury cruiser equipped with hand-stitched
+                  leather seating.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$105,000</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 11 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Prime Luxury"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Executive Sedan</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Prime Luxury
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Executive comfort with whisper-quiet cabin insulation and
+                  state-of-the-art AI tech.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$88,500</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 12 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Phantom Track"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Track Special</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Phantom Track
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Stripped-down race car built with full roll cage and telemetry
+                  suite.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$145,000</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 13 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Alpha Coupe"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Sports Coupe</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Alpha Coupe
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Timeless silhouette combined with modern turbocharged
+                  efficiency.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$71,000</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 14 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://i.pinimg.com/736x/8b/03/e7/8b03e75f42c3dc7b3ca9be569c9eee46.jpg"
+                  alt="TurboX Vector EV"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Electric Hatch</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Vector EV
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Nimble urban electric vehicle offering rapid charging and
+                  smart connectivity.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$46,500</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 15 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Apex Commander"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Luxury SUV</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Apex Commander
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Three-row luxury seating with adaptive air suspension and
+                  panoramic glass roof.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$82,900</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 16 -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 car-item">
+            <div class="card tx-card h-100">
+              <div class="card-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80"
+                  alt="TurboX Horizon Speedster"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span
+                  class="badge bg-warning text-dark tx-badge mb-2 align-self-start fw-bold"
+                  >Speedster</span
+                >
+                <h5 class="card-title text-warning fw-bold">
+                  TurboX Horizon Speedster
+                </h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  Windshield-less minimalist speedster designed for pure
+                  adrenaline seekers.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary"
+                >
+                  <span class="text-light fw-bold fs-6">$160,000</span>
+                  <a
+                    href="cart.html"
+                    class="btn btn-outline-warning btn-sm tx-purchase-btn px-3"
+                    >Purchase</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer
+      class="text-light border-top border-secondary py-5"
+      style="background: var(--tx-bg-surface)"
+    >
+      <div class="container py-3 py-md-4">
+        <div class="row g-4 justify-content-between">
+          <div class="col-12 col-md-4">
+            <h3 class="text-warning fw-bold fs-3 mb-3">TurboX</h3>
+            <p class="text-secondary small mb-3">
+              Your premier destination for high-performance sports cars, rugged
+              SUVs, and next-generation electric vehicles.
+            </p>
+            <p class="text-warning small mb-0 fw-bold">
+              <i class="bi bi-geo-alt-fill me-1"></i> Showroom: 128 Auto
+              Speedway Blvd, CA
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h5 class="text-warning fw-bold mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a
+                  href="index.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >Home</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="about.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >About Us</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="products.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >Car Collection</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="testimonials.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >Client testimonials</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="contact.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >Contact Support</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-4">
+            <h5 class="text-warning fw-bold mb-3">Stay Updated</h5>
+            <p class="text-secondary small mb-3">
+              Subscribe for exclusive vehicle drops and special offers.
+            </p>
+            <form class="d-flex flex-column flex-sm-row gap-2">
+              <input
+                type="email"
+                class="form-control bg-dark text-warning border-secondary"
+                placeholder="Enter your email"
+                aria-label="Email"
+                required
+              />
+              <button class="btn btn-outline-warning text-nowrap" type="submit">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-4" />
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start text-secondary small">
+            &copy; 2026
+            <a href="index.html" class="text-warning text-decoration-none"
+              >TurboX Official Website</a
+            >. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("vehicleSearchInput");
+        const searchForm = document.querySelector('form[role="search"]');
+        const filterHost = document.getElementById("categoryFilterHost");
+        const emptyState = document.getElementById("emptyFleetState");
+        const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+        const productCards = Array.from(document.querySelectorAll(".car-item"));
+        const scrollProgress = document.getElementById("scrollProgress");
+
+        let activeCategory = "all";
+        let searchQuery = "";
+
+        // 1. Scroll Progress Bar
+        const updateScrollProgress = () => {
+          if (!scrollProgress) return;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+          scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        };
+        window.addEventListener("scroll", updateScrollProgress, {
+          passive: true,
+        });
+        updateScrollProgress();
+
+        // 2. Staggered IntersectionObserver Entrance Animations
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" },
+        );
+
+        productCards.forEach((card, index) => {
+          const colIndex = index % 4;
+          card.style.setProperty("--stagger", `${colIndex * 70}ms`);
+          if (prefersReducedMotion) {
+            card.classList.add("is-visible");
+          } else {
+            observer.observe(card);
+          }
+        });
+
+        // 3. Combined Category + Live Search Filtering
+        function applyFilters() {
+          let visibleCount = 0;
+
+          productCards.forEach((card) => {
+            const title = card
+              .querySelector(".card-title")
+              .textContent.toLowerCase();
+            const description = card
+              .querySelector(".card-text")
+              .textContent.toLowerCase();
+            const badge = card
+              .querySelector(".badge")
+              .textContent.toLowerCase();
+
+            const matchesCategory =
+              activeCategory === "all" || badge.includes(activeCategory);
+            const matchesSearch =
+              !searchQuery ||
+              title.includes(searchQuery) ||
+              description.includes(searchQuery) ||
+              badge.includes(searchQuery);
+
+            const shouldShow = matchesCategory && matchesSearch;
+
+            if (shouldShow) {
+              visibleCount++;
+              card.classList.remove("d-none");
+              requestAnimationFrame(() => {
+                card.classList.remove("is-hiding");
+                card.classList.add("is-visible");
+              });
+            } else {
+              card.classList.remove("is-visible");
+              card.classList.add("is-hiding");
+              setTimeout(() => {
+                if (card.classList.contains("is-hiding")) {
+                  card.classList.add("d-none");
+                }
+              }, 180);
+            }
+          });
+
+          if (emptyState) {
+            emptyState.classList.toggle("d-none", visibleCount > 0);
+          }
+        }
+
+        // 4. Build Responsive Category Filter Bar
+        if (filterHost) {
+          const categories = [
+            { label: "All Vehicles", filter: "all", match: "all" },
+            { label: "Sports & Coupes", filter: "sport", match: "sport" },
+            { label: "SUVs & Crossovers", filter: "suv", match: "suv" },
+            {
+              label: "Electric & Hybrid",
+              filter: "electric",
+              match: "electric",
+            },
+            {
+              label: "Supercars & Hypercars",
+              filter: "supercar",
+              match: "car",
+            },
+          ];
+
+          const bar = document.createElement("div");
+          bar.className = "filter-bar";
+          bar.setAttribute("role", "group");
+          bar.setAttribute("aria-label", "Vehicle categories");
+
+          categories.forEach((cat, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              idx === 0
+                ? "btn btn-warning btn-sm fw-bold px-3 py-2 filter-btn active-filter"
+                : "btn btn-outline-warning btn-sm px-3 py-2 filter-btn";
+            btn.dataset.filter = cat.match;
+            btn.textContent = cat.label;
+
+            btn.addEventListener("click", () => {
+              bar.querySelectorAll("button").forEach((b) => {
+                b.classList.remove("btn-warning", "fw-bold", "active-filter");
+                b.classList.add("btn-outline-warning");
+              });
+              btn.classList.remove("btn-outline-warning");
+              btn.classList.add("btn-warning", "fw-bold", "active-filter");
+              activeCategory = cat.match;
+              applyFilters();
+            });
+
+            bar.appendChild(btn);
+          });
+
+          filterHost.appendChild(bar);
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            applyFilters();
+          });
+        }
+
+        if (searchForm) {
+          searchForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            applyFilters();
+          });
+        }
+
+        if (resetFiltersBtn) {
+          resetFiltersBtn.addEventListener("click", () => {
+            activeCategory = "all";
+            searchQuery = "";
+            if (searchInput) searchInput.value = "";
+            const firstFilter = filterHost?.querySelector("button");
+            if (firstFilter) firstFilter.click();
+            else applyFilters();
+          });
+        }
+
+        // 5. Cart Badge & Purchase Flow
+        const navbarNav = document.querySelector(".navbar-nav");
+        let cart = JSON.parse(localStorage.getItem("turboXCartItems")) || [];
+        let cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        localStorage.setItem("turboXCartCount", cartCount);
+
+        function updateCartBadge(count) {
+          const badge = document.getElementById("cart-badge");
+          if (badge) {
+            badge.textContent = count;
+            badge.style.display = count > 0 ? "inline-block" : "none";
+          }
+        }
+
+        if (navbarNav && !document.getElementById("nav-cart-item")) {
+          const cartNavItem = document.createElement("li");
+          cartNavItem.id = "nav-cart-item";
+          cartNavItem.className =
+            "nav-item ms-lg-3 mt-2 mt-lg-0 d-flex align-items-center";
+          cartNavItem.innerHTML = `
+            <a href="cart.html" class="btn btn-outline-warning btn-sm position-relative px-3 py-1">
+              <i class="bi bi-cart3 me-1"></i> Cart
+              <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: ${cartCount > 0 ? "inline-block" : "none"};">
+                ${cartCount}
+              </span>
+            </a>
+          `;
+          navbarNav.appendChild(cartNavItem);
+        }
+
+        const purchaseButtons = document.querySelectorAll(
+          ".car-item a.btn-outline-warning",
+        );
+        purchaseButtons.forEach((button) => {
+          button.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            const card = button.closest(".card");
+            const name = card.querySelector(".card-title").textContent.trim();
+            const price = card
+              .querySelector(".text-light.fw-bold")
+              .textContent.trim();
+            const image = card.querySelector("img").getAttribute("src");
+            const badge = card.querySelector(".badge").textContent.trim();
+
+            cart = JSON.parse(localStorage.getItem("turboXCartItems")) || [];
+            const existingItem = cart.find((item) => item.name === name);
+
+            if (existingItem) {
+              existingItem.quantity += 1;
+            } else {
+              cart.push({ name, price, image, badge, quantity: 1 });
+            }
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            localStorage.setItem("turboXCartItems", JSON.stringify(cart));
+            localStorage.setItem("turboXCartCount", totalCount);
+            updateCartBadge(totalCount);
+
+            button.innerHTML = '<i class="bi bi-check2 me-1"></i> Added';
+            button.classList.replace("btn-outline-warning", "btn-warning");
+            button.classList.add("text-dark", "fw-bold");
+
+            setTimeout(() => {
+              window.location.href = "cart.html";
+            }, 250);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

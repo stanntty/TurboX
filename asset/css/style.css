@@ -1,0 +1,182 @@
+*{
+    padding: 0%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.hero{
+    padding: 120px;
+}
+
+.nav-link.active{
+    background-color: gold !important;
+    color: black !important;
+}
+
+        /* Custom smooth hover and transition effects */
+        .navbar-nav .nav-link {
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #ffc107 !important;
+            transform: translateY(-5px);
+        }
+        .hero img, .card img {
+            transition: transform 0.5s ease-in-out;
+        }
+        .hero img:hover, .card img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Top scroll-progress bar */
+.tbx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #b45309, #ffc107, #fef08a);
+  box-shadow: 0 0 12px rgba(255, 193, 7, 0.7);
+  z-index: 2000;
+  transition: width 0.08s linear;
+}
+
+/* Staggered reveal state for testimonial cards */
+.tbx-reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.97);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--stagger-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.tbx-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Interactive 3D card container */
+.tbx-tilt-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+}
+
+/* Radial spotlight glow following pointer */
+.tbx-tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--gx) var(--gy),
+    rgba(255, 193, 7, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Animated golden light sweep across the card on hover */
+.tbx-tilt-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 215, 64, 0.14) 50%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tbx-tilt-card:hover {
+  border-color: rgba(255, 193, 7, 0.65) !important;
+  box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 193, 7, 0.12);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
+}
+
+.tbx-tilt-card:hover::before {
+  opacity: 1;
+}
+
+.tbx-tilt-card:hover::after {
+  left: 140%;
+}
+
+.tbx-tilt-card  * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Subtle breathing pulse on star ratings */
+@keyframes tbxStarPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 rgba(255, 193, 7, 0));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgba(255, 193, 7, 0.45));
+    transform: scale(1.03);
+  }
+}
+
+.tbx-stars-animated {
+  display: inline-block;
+  animation: tbxStarPulse 3.2s ease-in-out infinite;
+}
+
+/* Avatar badge pop & ring glow */
+.tbx-avatar-badge {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.tbx-tilt-card:hover .tbx-avatar-badge {
+  transform: scale(1.1) translateZ(12px);
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.35);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .tbx-scroll-progress {
+    display: none;
+  }
+  .tbx-reveal,
+  .tbx-tilt-card,
+  .tbx-tilt-card::before,
+  .tbx-tilt-card::after,
+  .tbx-stars-animated,
+  .tbx-avatar-badge {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+#car:hover{
+  box-shadow: 5px 5px #ffc107;
+  transform: translateY(-9px);
+  border-color: #ffc107 !important;
+}
+#car{
+  transition: 0.5s;
+}

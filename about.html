@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover TurboX—high-performance sports cars, rugged SUVs, and electric vehicles backed by a 150-point inspection and transparent financing."
+    />
+    <title>About Us | TurboX - Official Website</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <!-- Optional external stylesheet -->
+    <link rel="stylesheet" href="asset/css/style.css" />
+
+    <style>
+      :root {
+        --tx-bg-void: #070709;
+        --tx-bg-surface: #101116;
+        --tx-bg-elevated: #171921;
+        --tx-gold: #ffc107;
+        --tx-gold-soft: rgba(255, 193, 7, 0.14);
+        --tx-gold-glow: rgba(255, 193, 7, 0.28);
+        --tx-border: rgba(255, 255, 255, 0.1);
+        --tx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body.tx-body {
+        background-color: var(--tx-bg-void);
+        color: #f8f9fa;
+        overflow-x: clip;
+      }
+
+      /* Navbar Glassmorphism & Animated Underline */
+      .tx-navbar {
+        background: rgba(16, 17, 22, 0.82);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--tx-border);
+        transition: background-color 0.3s var(--tx-ease), box-shadow 0.3s var(--tx-ease);
+      }
+
+      .tx-navbar.is-scrolled {
+        background: rgba(10, 11, 15, 0.96);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      }
+
+      .tx-navbar .nav-link {
+        position: relative;
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+        transition: color 0.25s var(--tx-ease);
+      }
+
+      @media (min-width: 992px) {
+        .tx-navbar .nav-link::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 0.2rem;
+          width: 100%;
+          height: 2px;
+          background: var(--tx-gold);
+          transform: scaleX(0);
+          transform-origin: right;
+          transition: transform 0.3s var(--tx-ease);
+        }
+
+        .tx-navbar .nav-link:hover::after,
+        .tx-navbar .nav-link.active::after {
+          transform: scaleX(1);
+          transform-origin: left;
+        }
+      }
+
+      /* Hero Section with Ambient Spotlight */
+      .tx-hero {
+        position: relative;
+        background:
+          radial-gradient(circle at 50% 15%, var(--tx-gold-soft), transparent 55%),
+          linear-gradient(180deg, var(--tx-bg-surface) 0%, var(--tx-bg-void) 100%);
+        padding: clamp(4.5rem, 10vw, 8.5rem) 0;
+        border-bottom: 1px solid var(--tx-border);
+      }
+
+      .tx-badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tx-gold);
+        background: var(--tx-gold-soft);
+        border: 1px solid rgba(255, 193, 7, 0.3);
+      }
+
+      .tx-hero-title {
+        font-size: clamp(2.25rem, 5.5vw, 4rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      /* Scroll-Reveal System */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s var(--tx-ease) var(--reveal-delay, 0ms),
+          transform 0.7s var(--tx-ease) var(--reveal-delay, 0ms);
+      }
+
+      [data-reveal="left"] {
+        transform: translateX(-32px);
+      }
+
+      [data-reveal="right"] {
+        transform: translateX(32px);
+      }
+
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      /* Cards & Advantage List */
+      .tx-card {
+        background: linear-gradient(160deg, var(--tx-bg-elevated), var(--tx-bg-surface));
+        border: 1px solid var(--tx-border);
+        border-radius: 1rem;
+        transition:
+          transform 0.35s var(--tx-ease),
+          border-color 0.35s var(--tx-ease),
+          box-shadow 0.35s var(--tx-ease);
+      }
+
+      .tx-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 193, 7, 0.45);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      }
+
+      .tx-advantage-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        transition: background-color 0.25s var(--tx-ease), transform 0.25s var(--tx-ease);
+      }
+
+      .tx-advantage-item:hover {
+        background-color: rgba(255, 255, 255, 0.03);
+        transform: translateX(4px);
+      }
+
+      .tx-icon-dot {
+        flex-shrink: 0;
+        width: 10px;
+        height: 10px;
+        margin-top: 0.45rem;
+        border-radius: 50%;
+        background-color: var(--tx-gold);
+        box-shadow: 0 0 12px var(--tx-gold-glow);
+      }
+
+      /* Accordion Smooth Transition & Dark/Gold Chevron */
+      .tx-accordion .accordion-item {
+        background-color: var(--tx-bg-surface);
+        color: #f8f9fa;
+        border: 1px solid var(--tx-border);
+        border-radius: 0.85rem !important;
+        overflow: hidden;
+        transition: border-color 0.3s var(--tx-ease), box-shadow 0.3s var(--tx-ease);
+      }
+
+      .tx-accordion .accordion-item:focus-within,
+      .tx-accordion .accordion-item:hover {
+        border-color: rgba(255, 193, 7, 0.4);
+      }
+
+      .tx-accordion .accordion-button {
+        background-color: var(--tx-bg-elevated);
+        color: var(--tx-gold);
+        box-shadow: none;
+        padding: 1.1rem 1.25rem;
+        transition: background-color 0.25s var(--tx-ease), color 0.25s var(--tx-ease);
+      }
+
+      .tx-accordion .accordion-button:not(.collapsed) {
+        background-color: rgba(255, 193, 7, 0.1);
+        color: var(--tx-gold);
+      }
+
+      .tx-accordion .accordion-button::after {
+        filter: invert(82%) sepia(68%) saturate(1200%) hue-rotate(355deg);
+        transition: transform 0.35s var(--tx-ease);
+      }
+
+      .tx-accordion .accordion-collapse {
+        transition: height 0.38s var(--tx-ease);
+      }
+
+      /* Footer & Touch Targets */
+      .tx-footer {
+        background-color: var(--tx-bg-surface);
+        border-top: 1px solid var(--tx-border);
+      }
+
+      .tx-footer a {
+        transition: color 0.25s var(--tx-ease), transform 0.25s var(--tx-ease);
+        display: inline-block;
+      }
+
+      .tx-footer a:hover {
+        color: var(--tx-gold) !important;
+        transform: translateX(3px);
+      }
+
+      .form-control:focus {
+        border-color: var(--tx-gold);
+        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.2);
+      }
+
+      /* Respect Reduced Motion Preferences */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        [data-reveal],
+        [data-reveal="left"],
+        [data-reveal="right"] {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+
+        .tx-card,
+        .tx-advantage-item,
+        .tx-navbar .nav-link::after,
+        .tx-accordion .accordion-button::after,
+        .tx-footer a {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="tx-body">
+    <!-- Navbar -->
+    <nav
+      id="mainNavbar"
+      class="navbar navbar-expand-lg navbar-dark tx-navbar sticky-top py-2 py-lg-3"
+    >
+      <div class="container-fluid px-3 px-md-4 px-lg-5">
+        <a class="navbar-brand text-warning fs-3 fw-bold" href="index.html"
+          >TurboX</a
+        >
+
+        <button
+          class="navbar-toggler border-secondary"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mx-auto mb-3 mb-lg-0 gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link text-secondary" href="index.html">Home</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle active text-warning fw-bold"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                About
+              </a>
+              <ul
+                class="dropdown-menu dropdown-menu-dark border-secondary shadow"
+                aria-labelledby="navbarDropdown"
+              >
+                <li>
+                  <a class="dropdown-item text-warning active" href="about.html"
+                    >About Us</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="products.html" class="nav-link text-secondary"
+                >Our Products</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="testimonials.html" class="nav-link text-secondary"
+                >Client Testimonials</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-secondary" href="contact.html">Contact</a>
+            </li>
+          </ul>
+
+          <form id="navbarSearchForm" class="d-flex flex-column flex-sm-row gap-2" role="search">
+            <input
+              id="navbarSearchInput"
+              class="form-control bg-dark text-warning border-secondary"
+              type="search"
+              placeholder="Search vehicles..."
+              aria-label="Search vehicles"
+            />
+            <button class="btn btn-outline-warning text-nowrap" type="submit">
+              Search
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <header class="tx-hero">
+      <div class="container text-center px-3 px-sm-4">
+        <span class="tx-badge-pill mb-3" data-reveal style="--reveal-delay: 0ms">
+          Performance &amp; Precision
+        </span>
+        <h1
+          class="tx-hero-title fw-bold text-warning mx-auto"
+          style="max-width: 18ch"
+          data-reveal
+          style="--reveal-delay: 90ms"
+        >
+          About <span class="text-light">TurboX</span>
+        </h1>
+        <p
+          class="lead text-secondary mt-3 mx-auto mb-0"
+          style="max-width: 44rem"
+          data-reveal
+          style="--reveal-delay: 180ms"
+        >
+          Driven by passion, engineered for performance. Discover how TurboX is
+          redefining the modern car-buying journey with transparency, luxury,
+          and unmatched speed.
+        </p>
+      </div>
+    </header>
+
+    <!-- Brand Story & Mission Section -->
+    <section class="py-5 py-lg-6">
+      <div class="container py-3 py-md-4 px-3 px-sm-4">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6" data-reveal="left">
+            <h2 class="h1 fw-bold text-warning mb-3" style="font-size: clamp(1.75rem, 3.5vw, 2.5rem)">
+              Our Story: Born From a Need for Speed &amp; Trust
+            </h2>
+            <p class="text-secondary">
+              Founded in the heart of automotive culture,
+              <strong class="text-light">TurboX</strong> started with a simple
+              belief: finding your dream car shouldn't be an exhausting
+              negotiation. Whether you are craving the razor-sharp handling of a
+              sports coupe, the commanding presence of a luxury SUV, or the
+              silent instant torque of an electric vehicle, we curate the best.
+            </p>
+            <p class="text-secondary mb-4">
+              We handpick every vehicle in our showroom, ensuring it passes a
+              comprehensive 150-point inspection before it earns the TurboX
+              badge. Your peace of mind is our horsepower.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <div class="p-3 p-md-4 tx-card h-100">
+                  <h3 class="h4 text-warning fw-bold mb-1">
+                    <span class="tx-counter" data-target="500" data-suffix="+">0+</span>
+                  </h3>
+                  <p class="text-secondary mb-0 small">
+                    Happy Drivers Worldwide
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <div class="p-3 p-md-4 tx-card h-100">
+                  <h3 class="h4 text-warning fw-bold mb-1">
+                    <span class="tx-counter" data-target="150" data-suffix="-Point">0-Point</span>
+                  </h3>
+                  <p class="text-secondary mb-0 small">Rigorous Inspection</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-reveal="right" style="--reveal-delay: 120ms">
+            <div class="p-4 p-md-5 tx-card">
+              <h3 class="h4 text-warning fw-bold mb-3">The TurboX Advantage</h3>
+              <ul class="list-unstyled text-secondary mb-0 d-grid gap-2">
+                <li class="tx-advantage-item">
+                  <span class="tx-icon-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong class="text-light">Uncompromised Quality:</strong>
+                    Every sports car, SUV, and EV is verified for pristine
+                    performance.
+                  </div>
+                </li>
+                <li class="tx-advantage-item">
+                  <span class="tx-icon-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong class="text-light">Flexible Financing:</strong>
+                    Tailored monthly payment structures designed around your
+                    budget.
+                  </div>
+                </li>
+                <li class="tx-advantage-item">
+                  <span class="tx-icon-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong class="text-light">Expert Guidance:</strong> Certified
+                    automotive specialists ready to match you with your ideal
+                    ride.
+                  </div>
+                </li>
+                <li class="tx-advantage-item">
+                  <span class="tx-icon-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong class="text-light">Dedicated Support:</strong>
+                    Comprehensive post-purchase maintenance assistance.
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars Accordion Section -->
+    <section
+      class="py-5 border-top border-bottom"
+      style="background-color: rgba(16, 17, 22, 0.65); border-color: var(--tx-border) !important;"
+    >
+      <div class="container py-3 py-md-4 px-3 px-sm-4">
+        <div class="row text-center mb-4 mb-md-5" data-reveal>
+          <div class="col">
+            <h2 class="fw-bold text-warning" style="font-size: clamp(1.75rem, 3.5vw, 2.5rem)">
+              Our Core Pillars
+            </h2>
+            <p class="text-secondary fs-6 fs-md-5 mb-0">
+              What drives our team every single day
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9 col-xl-8">
+            <div class="accordion tx-accordion d-grid gap-3" id="aboutAccordion">
+              <div class="accordion-item" data-reveal style="--reveal-delay: 0ms">
+                <h2 class="accordion-header" id="headingOne">
+                  <button
+                    class="accordion-button fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseOne"
+                    aria-expanded="true"
+                    aria-controls="collapseOne"
+                  >
+                    01. Vision &amp; Innovation
+                  </button>
+                </h2>
+                <div
+                  id="collapseOne"
+                  class="accordion-collapse collapse show"
+                  aria-labelledby="headingOne"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body text-secondary">
+                    To pioneer a transparent automotive ecosystem where
+                    high-performance combustion and cutting-edge electric
+                    mobility exist hand in hand.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item" data-reveal style="--reveal-delay: 90ms">
+                <h2 class="accordion-header" id="headingTwo">
+                  <button
+                    class="accordion-button collapsed fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseTwo"
+                    aria-expanded="false"
+                    aria-controls="collapseTwo"
+                  >
+                    02. Customer-First Experience
+                  </button>
+                </h2>
+                <div
+                  id="collapseTwo"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="headingTwo"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body text-secondary">
+                    We put you in the driver's seat of the buying
+                    process—offering test-drive scheduling, transparent pricing,
+                    and zero hassle.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item" data-reveal style="--reveal-delay: 180ms">
+                <h2 class="accordion-header" id="headingThree">
+                  <button
+                    class="accordion-button collapsed fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseThree"
+                    aria-expanded="false"
+                    aria-controls="collapseThree"
+                  >
+                    03. Showroom Standards
+                  </button>
+                </h2>
+                <div
+                  id="collapseThree"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="headingThree"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body text-secondary">
+                    Located at
+                    <strong class="text-light"
+                      >128 Auto Speedway Blvd, CA</strong
+                    >, our showroom is designed to give enthusiasts an immersive
+                    look at world-class engineering.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="tx-footer text-light py-5">
+      <div class="container py-2 py-md-3 px-3 px-sm-4">
+        <div class="row g-4 justify-content-between">
+          <div class="col-12 col-md-6 col-lg-4" data-reveal>
+            <h3 class="text-warning fw-bold fs-3 mb-3">TurboX</h3>
+            <p class="text-secondary small mb-3">
+              Your premier destination for high-performance sports cars, rugged
+              SUVs, and next-generation electric vehicles.
+            </p>
+            <p class="text-warning small mb-0 fw-bold">
+              Showroom: 128 Auto Speedway Blvd, CA
+            </p>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-reveal style="--reveal-delay: 80ms">
+            <h4 class="h5 text-warning fw-bold mb-3">Quick Links</h4>
+            <ul class="list-unstyled mb-0 d-grid gap-2">
+              <li>
+                <a href="index.html" class="text-secondary text-decoration-none"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="text-secondary text-decoration-none"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="products.html"
+                  class="text-secondary text-decoration-none"
+                  >Car Collection</a
+                >
+              </li>
+              <li>
+                <a
+                  href="testimonials.html"
+                  class="text-secondary text-decoration-none"
+                  >Client Testimonials</a
+                >
+              </li>
+              <li>
+                <a href="contact.html" class="text-secondary text-decoration-none"
+                  >Contact Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4" data-reveal style="--reveal-delay: 160ms">
+            <h4 class="h5 text-warning fw-bold mb-3">Stay Updated</h4>
+            <p class="text-secondary small mb-3">
+              Subscribe for exclusive vehicle drops and performance updates.
+            </p>
+            <form
+              id="newsletterForm"
+              class="d-flex flex-column flex-sm-row gap-2"
+              novalidate
+            >
+              <input
+                id="newsletterEmail"
+                type="email"
+                class="form-control bg-dark text-warning border-secondary"
+                placeholder="Enter your email"
+                aria-label="Email"
+                required
+              />
+              <button class="btn btn-outline-warning text-nowrap" type="submit">
+                Subscribe
+              </button>
+            </form>
+            <div
+              id="newsletterFeedback"
+              class="small mt-2 d-none"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+        </div>
+
+        <hr class="border-secondary my-4" />
+        <div class="row align-items-center gy-2">
+          <div class="col-12 col-md-6 text-center text-md-start text-secondary small">
+            &copy; 2026 TurboX Official Website. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Scroll Reveals, Stat Counters & Form Interactions -->
+    <script>
+      (() => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        // Navbar scroll elevation
+        const navbar = document.getElementById("mainNavbar");
+        const handleScroll = () => {
+          if (!navbar) return;
+          navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+        };
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        handleScroll();
+
+        // Animated counters
+        const animateCounter = (el) => {
+          const target = Number(el.dataset.target || 0);
+          const suffix = el.dataset.suffix || "";
+          if (prefersReducedMotion) {
+            el.textContent = `${target}${suffix}`;
+            return;
+          }
+          const duration = 1200;
+          const start = performance.now();
+
+          const step = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            el.textContent = `${current}${suffix}`;
+            if (progress < 1) requestAnimationFrame(step);
+          };
+
+          requestAnimationFrame(step);
+        };
+
+        // Scroll-triggered reveal observer
+        const revealElements = document.querySelectorAll("[data-reveal]");
+        if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+          revealElements.forEach((el) => el.classList.add("is-visible"));
+          document.querySelectorAll(".tx-counter").forEach(animateCounter);
+        } else {
+          const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                el.classList.add("is-visible");
+
+                el.querySelectorAll(".tx-counter").forEach((counter) => {
+                  if (!counter.dataset.animated) {
+                    counter.dataset.animated = "true";
+                    animateCounter(counter);
+                  }
+                });
+
+                observer.unobserve(el);
+              });
+            },
+            { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+          );
+
+          revealElements.forEach((el) => revealObserver.observe(el));
+        }
+
+        // Navbar search redirect to products page with query param
+        const searchForm = document.getElementById("navbarSearchForm");
+        const searchInput = document.getElementById("navbarSearchInput");
+        if (searchForm && searchInput) {
+          searchForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const query = searchInput.value.trim();
+            window.location.href = query
+              ? `products.html?search=${encodeURIComponent(query)}`
+              : "products.html";
+          });
+        }
+
+        // Newsletter form instant validation & confirmation
+        const newsletterForm = document.getElementById("newsletterForm");
+        const newsletterEmail = document.getElementById("newsletterEmail");
+        const newsletterFeedback = document.getElementById("newsletterFeedback");
+        if (newsletterForm && newsletterEmail && newsletterFeedback) {
+          newsletterForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const val = newsletterEmail.value.trim();
+            newsletterFeedback.classList.remove("d-none", "text-danger", "text-success");
+
+            if (!val || !newsletterEmail.checkValidity()) {
+              newsletterFeedback.textContent = "Please enter a valid email address.";
+              newsletterFeedback.classList.add("text-danger");
+              newsletterEmail.focus();
+              return;
+            }
+
+            newsletterFeedback.textContent =
+              "Subscribed! You're on the list for TurboX drops.";
+            newsletterFeedback.classList.add("text-success");
+            newsletterForm.reset();
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

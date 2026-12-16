@@ -1,0 +1,1640 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TurboX | Official Website</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link rel="stylesheet" href="asset/css/style.css" />
+    <style>
+      :root {
+        --tbx-gold: #ffc107;
+        --tbx-gold-glow: rgba(255, 193, 7, 0.35);
+        --tbx-gold-soft: rgba(255, 193, 7, 0.14);
+        --tbx-black: #070709;
+        --tbx-surface: #111216;
+        --tbx-elevated: #181a20;
+        --tbx-border: rgba(255, 255, 255, 0.1);
+        --tbx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--tbx-black);
+        color: #f8f9fa;
+        overflow-x: hidden;
+      }
+
+      .bg-black {
+        background-color: var(--tbx-black) !important;
+      }
+
+      /* Top Scroll Progress Indicator */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, #ff9800, #ffc107, #ffe082);
+        z-index: 1080;
+        transition: width 0.12s linear;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+      }
+
+      /* Glassmorphic Navbar & Link Underline Slide */
+      .navbar {
+        background: rgba(17, 18, 22, 0.86) !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--tbx-border) !important;
+      }
+
+      .navbar .nav-link {
+        position: relative;
+        transition: color 0.25s ease;
+      }
+
+      .navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: 0;
+        height: 2px;
+        background-color: var(--tbx-gold);
+        transform: scaleX(0);
+        transform-origin: right center;
+        transition: transform 0.3s var(--tbx-ease);
+      }
+
+      .navbar .nav-link:hover::after,
+      .navbar .nav-link.active::after {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+
+      .form-control:focus {
+        border-color: var(--tbx-gold) !important;
+        box-shadow: 0 0 0 0.2rem var(--tbx-gold-soft) !important;
+      }
+
+      /* Hero subtle float, ambient radial glow & brand glow */
+      .hero {
+        position: relative;
+        background:
+          radial-gradient(
+            circle at 75% 25%,
+            rgba(255, 193, 7, 0.14),
+            transparent 52%
+          ),
+          linear-gradient(180deg, #121318 0%, #090a0d 100%);
+      }
+
+      .tbx-h1 {
+        font-size: clamp(2.05rem, 4.4vw, 3.35rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .tbx-span {
+        display: inline-block;
+        text-shadow: 0 0 18px var(--tbx-gold-glow);
+        animation: tbxGlowPulse 3.2s ease-in-out infinite alternate;
+      }
+
+      .hero-car-float {
+        animation: heroFloat 4.5s ease-in-out infinite;
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.65));
+        max-height: 430px;
+        width: 100%;
+        object-fit: contain;
+      }
+
+      @keyframes heroFloat {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(-10px) scale(1.015);
+        }
+      }
+
+      @keyframes tbxGlowPulse {
+        0% {
+          text-shadow: 0 0 10px rgba(255, 193, 7, 0.2);
+        }
+        100% {
+          text-shadow: 0 0 24px rgba(255, 193, 7, 0.55);
+        }
+      }
+
+      /* Buttons tactile hover */
+      .btn {
+        transition:
+          transform 0.25s var(--tbx-ease),
+          box-shadow 0.25s var(--tbx-ease),
+          background-color 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:active {
+        transform: translateY(0px) scale(0.98);
+      }
+
+      .btn-warning:hover {
+        box-shadow: 0 8px 22px var(--tbx-gold-glow);
+      }
+
+      /* Stat boxes hover */
+      .stat-box {
+        background: linear-gradient(
+          165deg,
+          var(--tbx-elevated) 0%,
+          #090a0d 100%
+        ) !important;
+        border-color: var(--tbx-border) !important;
+        transition:
+          transform 0.3s var(--tbx-ease),
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .stat-box:hover {
+        transform: translateY(-4px);
+        border-color: var(--tbx-gold) !important;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      /* Category tabs - responsive horizontal scroll on narrow screens */
+      #pills-tab {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 0.35rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      #pills-tab::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (min-width: 576px) {
+        #pills-tab {
+          flex-wrap: wrap;
+          justify-content: center;
+          overflow-x: visible;
+        }
+      }
+
+      #pills-tab .nav-link {
+        flex: 0 0 auto;
+        border-radius: 999px;
+        border-color: var(--tbx-border) !important;
+        transition: all 0.28s var(--tbx-ease);
+      }
+
+      #pills-tab .nav-link:hover {
+        transform: translateY(-2px);
+        border-color: var(--tbx-gold) !important;
+      }
+
+      #pills-tab .nav-link.active {
+        background-color: var(--tbx-gold) !important;
+        color: var(--tbx-black) !important;
+        border-color: var(--tbx-gold) !important;
+        box-shadow: 0 6px 18px var(--tbx-gold-glow);
+      }
+
+      /* Vehicle cards lift & image zoom */
+      .car-card-item .card,
+      .tab-pane .card {
+        background: linear-gradient(
+          165deg,
+          var(--tbx-elevated) 0%,
+          var(--tbx-surface) 100%
+        ) !important;
+        border: 1px solid var(--tbx-border) !important;
+        border-radius: 1rem !important;
+        overflow: hidden;
+        transition:
+          transform 0.35s var(--tbx-ease),
+          border-color 0.35s ease,
+          box-shadow 0.35s var(--tbx-ease);
+      }
+
+      .car-card-item .card:hover,
+      .tab-pane .card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(255, 193, 7, 0.5) !important;
+        box-shadow:
+          0 16px 32px rgba(0, 0, 0, 0.65),
+          0 0 24px rgba(255, 193, 7, 0.12);
+      }
+
+      .car-card-item .card-img-top,
+      .tab-pane .card-img-top {
+        height: 210px;
+        object-fit: cover;
+        transition: transform 0.5s var(--tbx-ease);
+      }
+
+      .car-card-item .card:hover .card-img-top,
+      .tab-pane .card:hover .card-img-top {
+        transform: scale(1.06);
+      }
+
+      /* Smooth tab pane transition */
+      .tab-pane.fade {
+        transition:
+          opacity 0.3s ease,
+          transform 0.35s var(--tbx-ease);
+        transform: translateY(10px);
+      }
+
+      .tab-pane.fade.show {
+        transform: translateY(0);
+      }
+
+      /* Accordion styling */
+      .accordion-item {
+        border-color: var(--tbx-gold-glow) !important;
+      }
+
+      .accordion-button {
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .accordion-button:not(.collapsed) {
+        color: var(--tbx-gold);
+        background-color: #1a1d20;
+        box-shadow: none;
+      }
+
+      .accordion-button:focus {
+        box-shadow: none;
+      }
+
+      footer a.footer-link {
+        transition:
+          color 0.2s ease,
+          transform 0.2s ease;
+        display: inline-block;
+      }
+
+      footer a.footer-link:hover {
+        color: var(--tbx-gold) !important;
+        transform: translateX(4px);
+      }
+
+      /* Scroll Reveal System */
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.7s var(--tbx-ease),
+          transform 0.7s var(--tbx-ease);
+        will-change: opacity, transform;
+      }
+
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-28px);
+        transition:
+          opacity 0.75s var(--tbx-ease),
+          transform 0.75s var(--tbx-ease);
+        will-change: opacity, transform;
+      }
+
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(28px);
+        transition:
+          opacity 0.75s var(--tbx-ease),
+          transform 0.75s var(--tbx-ease);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible,
+      .reveal-left.is-visible,
+      .reveal-right.is-visible {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+
+      /* Accessibility: respect reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .hero-car-float,
+        .tbx-span,
+        .animate__animated {
+          animation: none !important;
+        }
+        .reveal,
+        .reveal-left,
+        .reveal-right,
+        .car-card-item .card,
+        .tab-pane .card,
+        .car-card-item .card-img-top,
+        .tab-pane .card-img-top,
+        .btn,
+        .stat-box {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-dark text-light">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-dark animate__animated animate__fadeInDown sticky-top py-2"
+    >
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand text-warning fs-3 fw-bold" href="index.html"
+          >TurboX</a
+        >
+
+        <button
+          class="navbar-toggler border-secondary"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 mx-auto gap-lg-1">
+            <li class="nav-item">
+              <a
+                class="nav-link active text-warning fw-semibold"
+                aria-current="page"
+                href="index.html"
+                >Home</a
+              >
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-secondary"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                About
+              </a>
+              <ul
+                class="dropdown-menu bg-dark border-secondary shadow"
+                aria-labelledby="navbarDropdown"
+              >
+                <li>
+                  <a class="dropdown-item text-warning" href="about.html"
+                    >About Us</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider bg-secondary" /></li>
+                <li>
+                  <a class="dropdown-item text-secondary" href="#about"
+                    >Overview</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a href="products.html" class="nav-link text-secondary"
+                >Our Products</a
+              >
+            </li>
+
+            <li class="nav-item">
+              <a href="testimonials.html" class="nav-link text-secondary"
+                >Client Testimonials</a
+              >
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-secondary" href="contact.html">Contact</a>
+            </li>
+          </ul>
+
+          <form class="d-flex mt-2 mt-lg-0" id="navbarSearchForm" role="search">
+            <input
+              id="carSearchInput"
+              class="form-control me-2 bg-black text-warning border-secondary"
+              type="search"
+              placeholder="Search cars..."
+              aria-label="Search cars"
+            />
+            <button class="btn btn-outline-warning px-3" type="submit">
+              <i class="bi bi-search d-sm-none"></i>
+              <span class="d-none d-sm-inline">Search</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero py-4 py-lg-5 overflow-hidden">
+      <div class="container py-2 py-lg-3">
+        <div class="row align-items-center g-4">
+          <!-- Left text column -->
+          <div
+            class="col-md-7 col-lg-6 my-3 my-lg-5 order-2 order-md-1 text-center text-md-start animate__animated animate__fadeInLeft"
+          >
+            <span
+              class="badge rounded-pill px-3 py-2 mb-3 text-warning"
+              style="
+                background: rgba(255, 193, 7, 0.12);
+                border: 1px solid rgba(255, 193, 7, 0.35);
+              "
+            >
+              Performance &bull; Luxury &bull; Electric
+            </span>
+            <h1 class="tbx-h1 text-light fw-bold">
+              Get best quality cars, welcome to
+              <span class="tbx-span text-warning">TurboX</span>
+            </h1>
+            <p class="hero-p text-warning fs-5 mt-3">
+              A place for every car buyer
+            </p>
+            <div
+              class="mt-4 d-flex flex-column flex-sm-row justify-content-center justify-content-md-start gap-3"
+            >
+              <a
+                href="#products"
+                class="btn btn-warning text-dark fw-bold px-4 py-2 rounded-pill"
+                >Explore Collection</a
+              >
+              <a
+                href="contact.html"
+                class="btn btn-outline-warning px-4 py-2 rounded-pill"
+                >Book Test Drive</a
+              >
+            </div>
+          </div>
+
+          <!-- Right image column -->
+          <div
+            class="col-md-5 col-lg-6 order-1 order-md-2 animate__animated animate__fadeInRight"
+          >
+            <img
+              src="asset/img/hero.png"
+              alt="Yellow sports car parked on dark background"
+              class="img-fluid rounded hero-car-float"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section
+      id="about"
+      class="about bg-dark py-5 text-light border-top border-secondary overflow-hidden"
+    >
+      <div class="container py-3 py-md-4">
+        <!-- Section Title -->
+        <div class="row text-center mb-4 mb-md-5 reveal">
+          <div class="col">
+            <h2 class="fw-bold text-warning">About TurboX</h2>
+            <p class="text-secondary fs-5">
+              Driving excellence, innovation, and trust in the automotive world.
+            </p>
+          </div>
+        </div>
+
+        <!-- Content Row -->
+        <div class="row align-items-center g-4 g-lg-5">
+          <!-- Left Column: Story/Description -->
+          <div class="col-lg-6 reveal-left">
+            <h3 class="text-warning mb-3">
+              Redefining Your Car Buying Experience
+            </h3>
+            <p class="text-light">
+              Founded with a passion for high-performance vehicles and customer
+              satisfaction, <strong>TurboX</strong> has grown into a premier
+              destination for car enthusiasts and everyday buyers alike. We
+              believe that finding your dream car should be seamless,
+              transparent, and exciting.
+            </p>
+            <p class="text-secondary">
+              From sleek sports cars to reliable daily drivers, every vehicle in
+              our inventory is handpicked and inspected to meet the highest
+              standards of quality. Our mission is to bridge the gap between
+              performance and accessibility.
+            </p>
+            <div class="row g-3 mt-3">
+              <div class="col-6">
+                <div
+                  class="p-3 p-sm-4 border border-secondary rounded bg-black stat-box h-100"
+                >
+                  <h4
+                    class="text-warning fw-bold mb-1 fs-3"
+                    data-count="500"
+                    data-suffix="+"
+                  >
+                    500+
+                  </h4>
+                  <p class="text-secondary mb-0 small">Vehicles Delivered</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div
+                  class="p-3 p-sm-4 border border-secondary rounded bg-black stat-box h-100"
+                >
+                  <h4
+                    class="text-warning fw-bold mb-1 fs-3"
+                    data-count="100"
+                    data-suffix="%"
+                  >
+                    100%
+                  </h4>
+                  <p class="text-secondary mb-0 small">Quality Inspected</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Features / Values Accordion -->
+          <div class="col-lg-6 reveal-right">
+            <div class="accordion" id="aboutAccordion">
+              <!-- Item 1 -->
+              <div class="accordion-item bg-black text-light border-secondary">
+                <h2 class="accordion-header" id="headingOne">
+                  <button
+                    class="accordion-button bg-dark text-warning fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseOne"
+                    aria-expanded="true"
+                    aria-controls="collapseOne"
+                  >
+                    Our Vision &amp; Mission
+                  </button>
+                </h2>
+                <div
+                  id="collapseOne"
+                  class="accordion-collapse collapse show"
+                  aria-labelledby="headingOne"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body text-light">
+                    To empower every driver with unmatched choice, transparent
+                    pricing, and expert guidance tailored to their unique
+                    driving lifestyle.
+                  </div>
+                </div>
+              </div>
+              <!-- Item 2 -->
+              <div class="accordion-item bg-black text-light border-secondary">
+                <h2 class="accordion-header" id="headingTwo">
+                  <button
+                    class="accordion-button collapsed bg-dark text-warning fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseTwo"
+                    aria-expanded="false"
+                    aria-controls="collapseTwo"
+                  >
+                    Why Choose TurboX?
+                  </button>
+                </h2>
+                <div
+                  id="collapseTwo"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="headingTwo"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body text-light">
+                    We offer verified vehicle histories, flexible financing
+                    options, and dedicated post-purchase support to ensure you
+                    stay safely on the road.
+                  </div>
+                </div>
+              </div>
+              <!-- Item 3 -->
+              <div class="accordion-item bg-black text-light border-secondary">
+                <h2 class="accordion-header" id="headingThree">
+                  <button
+                    class="accordion-button collapsed bg-dark text-warning fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseThree"
+                    aria-expanded="false"
+                    aria-controls="collapseThree"
+                  >
+                    Our Commitment to Quality
+                  </button>
+                </h2>
+                <div
+                  id="collapseThree"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="headingThree"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body text-light">
+                    Every car undergoes a rigorous 150-point inspection by
+                    certified mechanics before earning a place in our showroom.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Car Collection Section -->
+    <section
+      id="products"
+      class="car-collection bg-black py-5 text-light border-top border-secondary"
+    >
+      <div class="container py-3 py-md-4">
+        <!-- Section Header -->
+        <div class="row text-center mb-4 mb-md-5 reveal">
+          <div class="col">
+            <h2 class="fw-bold text-warning">Our Car Collection</h2>
+            <p class="text-secondary fs-5">
+              Explore our handpicked inventory grouped by type
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <ul
+          class="nav nav-pills mb-4 mb-md-5 gap-2 reveal"
+          id="pills-tab"
+          role="tablist"
+        >
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active bg-dark text-warning border border-secondary fw-bold px-3 py-2"
+              id="pills-all-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#pills-all"
+              type="button"
+              role="tab"
+              aria-controls="pills-all"
+              aria-selected="true"
+            >
+              All Cars
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link bg-dark text-warning border border-secondary fw-bold px-3 py-2"
+              id="pills-sports-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#pills-sports"
+              type="button"
+              role="tab"
+              aria-controls="pills-sports"
+              aria-selected="false"
+            >
+              Sports Cars
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link bg-dark text-warning border border-secondary fw-bold px-3 py-2"
+              id="pills-suv-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#pills-suv"
+              type="button"
+              role="tab"
+              aria-controls="pills-suv"
+              aria-selected="false"
+            >
+              SUVs
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link bg-dark text-warning border border-secondary fw-bold px-3 py-2"
+              id="pills-electric-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#pills-electric"
+              type="button"
+              role="tab"
+              aria-controls="pills-electric"
+              aria-selected="false"
+            >
+              Electric
+            </button>
+          </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="pills-tabContent">
+          <!-- All Cars Tab -->
+          <div
+            class="tab-pane fade show active"
+            id="pills-all"
+            role="tabpanel"
+            aria-labelledby="pills-all-tab"
+          >
+            <div class="row g-3 g-md-4">
+              <!-- Sports Car 1 -->
+              <div
+                class="col-12 col-sm-6 col-lg-4 car-card-item reveal"
+                data-delay="0"
+                data-search="TurboX Viper GT Sports Car speed track"
+              >
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img2.png"
+                    class="card-img-top"
+                    alt="Yellow Sports Car"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >Sports Car</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Viper GT
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      High-performance sports car engineered for speed and
+                      ultimate track handling.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$89,900</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sports Car 2 -->
+              <div
+                class="col-12 col-sm-6 col-lg-4 car-card-item reveal"
+                data-delay="90"
+                data-search="TurboX Blade R Sports Car twin-turbo coupe"
+              >
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img1.png"
+                    class="card-img-top"
+                    alt="Red Sports Coupe"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >Sports Car</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Blade R
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      Aerodynamic twin-turbo coupe built to deliver aggressive
+                      power and cornering agility.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$94,500</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUV 1 -->
+              <div
+                class="col-12 col-sm-6 col-lg-4 car-card-item reveal"
+                data-delay="180"
+                data-search="TurboX Apex SUV rugged luxury family"
+              >
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img3.png"
+                    class="card-img-top"
+                    alt="Rugged Luxury SUV"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >SUV</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Apex SUV
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      Spacious, rugged, and packed with modern luxury amenities
+                      for family adventures.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$64,500</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUV 2 -->
+              <div
+                class="col-12 col-sm-6 col-lg-4 car-card-item reveal"
+                data-delay="0"
+                data-search="TurboX Titan X SUV 7-seater off-road"
+              >
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img6.png"
+                    class="card-img-top"
+                    alt="Full-size Family SUV"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >SUV</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Titan X
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      All-terrain 7-seater SUV built for off-road dominance and
+                      total comfort.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$71,000</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Electric 1 -->
+              <div
+                class="col-12 col-sm-6 col-lg-4 car-card-item reveal"
+                data-delay="90"
+                data-search="TurboX Volt-E Electric sedan zero emissions"
+              >
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img4.png"
+                    class="card-img-top"
+                    alt="Modern Electric Sedan"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >Electric</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Volt-E
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      Next-gen electric vehicle offering lightning-fast
+                      acceleration and zero emissions.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$75,200</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Electric 2 -->
+              <div
+                class="col-12 col-sm-6 col-lg-4 car-card-item reveal"
+                data-delay="180"
+                data-search="TurboX Pulse EV Electric crossover autopilot"
+              >
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img5.png"
+                    class="card-img-top"
+                    alt="Futuristic Electric Crossover"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >Electric</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Pulse EV
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      Long-range smart crossover equipped with autopilot
+                      assistance and minimalist interior.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$68,900</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p
+              id="noSearchResults"
+              class="text-center text-warning mt-4 d-none"
+            >
+              No matching vehicles found.
+            </p>
+          </div>
+
+          <!-- Sports Cars Tab -->
+          <div
+            class="tab-pane fade"
+            id="pills-sports"
+            role="tabpanel"
+            aria-labelledby="pills-sports-tab"
+          >
+            <div class="row g-3 g-md-4">
+              <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img2.png"
+                    class="card-img-top"
+                    alt="Yellow Sports Car"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >Sports Car</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Viper GT
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      High-performance sports car engineered for speed and
+                      ultimate track handling.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$89,900</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img1.png"
+                    class="card-img-top"
+                    alt="Red Sports Coupe"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >Sports Car</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Blade R
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      Aerodynamic twin-turbo coupe built to deliver aggressive
+                      power and cornering agility.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$94,500</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUVs Tab -->
+          <div
+            class="tab-pane fade"
+            id="pills-suv"
+            role="tabpanel"
+            aria-labelledby="pills-suv-tab"
+          >
+            <div class="row g-3 g-md-4">
+              <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img3.png"
+                    class="card-img-top"
+                    alt="Rugged Luxury SUV"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >SUV</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Apex SUV
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      Spacious, rugged, and packed with modern luxury amenities
+                      for family adventures.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$64,500</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img6.png"
+                    class="card-img-top"
+                    alt="Full-size Family SUV"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >SUV</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Titan X
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      All-terrain 7-seater SUV built for off-road dominance and
+                      total comfort.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$71,000</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Electric Tab -->
+          <div
+            class="tab-pane fade"
+            id="pills-electric"
+            role="tabpanel"
+            aria-labelledby="pills-electric-tab"
+          >
+            <div class="row g-3 g-md-4">
+              <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img4.png"
+                    class="card-img-top"
+                    alt="Modern Electric Sedan"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >Electric</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Volt-E
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      Next-gen electric vehicle offering lightning-fast
+                      acceleration and zero emissions.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$75,200</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card bg-dark text-light border-secondary h-100">
+                  <img
+                    src="asset/img/img5.png"
+                    class="card-img-top"
+                    alt="Futuristic Electric Crossover"
+                    loading="lazy"
+                  />
+                  <div class="card-body d-flex flex-column p-3 p-md-4">
+                    <span
+                      class="badge bg-warning text-dark mb-2 align-self-start rounded-pill"
+                      >Electric</span
+                    >
+                    <h5 class="card-title text-warning fw-bold">
+                      TurboX Pulse EV
+                    </h5>
+                    <p class="card-text text-secondary small">
+                      Long-range smart crossover equipped with autopilot
+                      assistance and minimalist interior.
+                    </p>
+                    <div
+                      class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary"
+                    >
+                      <span class="text-light fw-bold">$68,900</span>
+                      <a
+                        href="products.html"
+                        class="btn btn-outline-warning btn-sm px-3"
+                        >View Details</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Help Section -->
+    <section
+      class="faq-section bg-dark py-5 text-light border-top border-secondary"
+    >
+      <div class="container py-3 py-md-4">
+        <!-- Section Title -->
+        <div class="row text-center mb-4 mb-md-5">
+          <div class="col">
+            <h2 class="fw-bold text-warning">Frequently Asked Questions</h2>
+            <p class="text-secondary fs-5">
+              Got questions about buying your next car? We've got answers.
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8 reveal" data-delay="100">
+            <div class="accordion" id="accordionPanelsStayOpenExample">
+              <!-- Item 1: Test Drives -->
+              <div
+                class="accordion-item bg-black text-light border-warning mb-3 rounded"
+              >
+                <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+                  <button
+                    class="accordion-button bg-dark text-warning fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#panelsStayOpen-collapseOne"
+                    aria-expanded="true"
+                    aria-controls="panelsStayOpen-collapseOne"
+                  >
+                    Can I schedule a test drive before purchasing?
+                  </button>
+                </h2>
+                <div
+                  id="panelsStayOpen-collapseOne"
+                  class="accordion-collapse collapse show"
+                  aria-labelledby="panelsStayOpen-headingOne"
+                  data-bs-parent="#accordionPanelsStayOpenExample"
+                >
+                  <div class="accordion-body text-light">
+                    Yes, absolutely! You can easily schedule a test drive for
+                    any of our sports cars, SUVs, or electric vehicles. Simply
+                    click the
+                    <strong class="text-warning">"View Details"</strong> button
+                    on any car in our collection or contact our team directly to
+                    book a convenient slot at our showroom.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2: Vehicle Inspection & Warranty -->
+              <div
+                class="accordion-item bg-black text-light border-warning mb-3 rounded"
+              >
+                <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
+                  <button
+                    class="accordion-button collapsed bg-dark text-warning fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#panelsStayOpen-collapseTwo"
+                    aria-expanded="false"
+                    aria-controls="panelsStayOpen-collapseTwo"
+                  >
+                    What is included in the TurboX quality inspection?
+                  </button>
+                </h2>
+                <div
+                  id="panelsStayOpen-collapseTwo"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="panelsStayOpen-headingTwo"
+                  data-bs-parent="#accordionPanelsStayOpenExample"
+                >
+                  <div class="accordion-body text-light">
+                    Every vehicle in our inventory undergoes a rigorous
+                    <strong class="text-warning">150-point inspection</strong>
+                    conducted by certified mechanics. This covers the engine,
+                    transmission, electronics, structural integrity, and safety
+                    features to ensure absolute reliability before it hits our
+                    showroom floor.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 3: Financing & Trade-ins -->
+              <div
+                class="accordion-item bg-black text-light border-warning rounded"
+              >
+                <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+                  <button
+                    class="accordion-button collapsed bg-dark text-warning fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#panelsStayOpen-collapseThree"
+                    aria-expanded="false"
+                    aria-controls="panelsStayOpen-collapseThree"
+                  >
+                    Do you offer financing or accept trade-ins?
+                  </button>
+                </h2>
+                <div
+                  id="panelsStayOpen-collapseThree"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="panelsStayOpen-headingThree"
+                  data-bs-parent="#accordionPanelsStayOpenExample"
+                >
+                  <div class="accordion-body text-light">
+                    Yes, we provide
+                    <strong class="text-warning"
+                      >flexible financing options</strong
+                    >
+                    tailored to your budget, along with competitive valuation
+                    for trade-ins. Our finance experts work with multiple
+                    lenders to help secure low-interest monthly payment plans
+                    for your dream car.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark text-light border-top border-secondary py-5">
+      <div class="container py-3 py-md-4">
+        <div class="row g-4 justify-content-between reveal">
+          <!-- Column 1: Brand Info -->
+          <div class="col-12 col-md-4">
+            <h3 class="text-warning fw-bold fs-3 mb-3">TurboX</h3>
+            <p class="text-secondary small mb-3">
+              Your premier destination for high-performance sports cars, rugged
+              SUVs, and next-generation electric vehicles. Driving excellence
+              and transparency.
+            </p>
+            <p class="text-warning small mb-0 fw-bold">
+              <i class="bi bi-geo-alt-fill me-1"></i> Showroom: 128 Auto
+              Speedway Blvd, CA
+            </p>
+          </div>
+
+          <!-- Column 2: Quick Links -->
+          <div class="col-6 col-md-3">
+            <h5 class="text-warning fw-bold mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a
+                  href="index.html"
+                  class="text-secondary text-decoration-none footer-link active"
+                  >Home</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="about.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >About Us</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="products.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >Car Collection</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="testimonials.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >Client testimonials</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="contact.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >Contact Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Newsletter Signup -->
+          <div class="col-12 col-md-4">
+            <h5 class="text-warning fw-bold mb-3">Stay Updated</h5>
+            <p class="text-secondary small mb-3">
+              Subscribe to our newsletter for exclusive vehicle drops,
+              performance tuning tips, and special offers.
+            </p>
+            <form
+              id="newsletterForm"
+              class="d-flex flex-column flex-sm-row gap-2"
+            >
+              <input
+                id="newsletterEmail"
+                type="email"
+                class="form-control bg-dark text-warning border-secondary"
+                placeholder="Enter your email"
+                aria-label="Email"
+                required
+              />
+              <button class="btn btn-outline-warning text-nowrap" type="submit">
+                Subscribe
+              </button>
+            </form>
+            <div
+              id="newsletterMessage"
+              class="small mt-2 text-warning d-none"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <hr class="border-secondary my-4" />
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start text-secondary small">
+            &copy; 2026 TurboX Official Website. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const scrollProgress = document.getElementById("scrollProgress");
+
+        // 0. Top Scroll Progress Indicator
+        const updateScrollProgress = () => {
+          if (!scrollProgress) return;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress =
+            docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+          scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        };
+        window.addEventListener("scroll", updateScrollProgress, {
+          passive: true,
+        });
+        updateScrollProgress();
+
+        // 1. Scroll Reveal with Stagger Support
+        const revealEls = document.querySelectorAll(
+          ".reveal, .reveal-left, .reveal-right",
+        );
+
+        if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+          revealEls.forEach((el) => el.classList.add("is-visible"));
+        } else {
+          const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const delay = Number(entry.target.dataset.delay || 0);
+                setTimeout(() => {
+                  entry.target.classList.add("is-visible");
+                }, delay);
+                observer.unobserve(entry.target);
+              });
+            },
+            {
+              threshold: 0.12,
+              rootMargin: "0px 0px -40px 0px",
+            },
+          );
+
+          revealEls.forEach((el) => revealObserver.observe(el));
+        }
+
+        // 2. Animated Stat Counters (500+ and 100%)
+        const statCounters = document.querySelectorAll("[data-count]");
+        function animateCounter(el) {
+          const target = Number(el.dataset.count);
+          const suffix = el.dataset.suffix || "";
+          if (prefersReducedMotion) {
+            el.textContent = `${target}${suffix}`;
+            return;
+          }
+          const duration = 1200;
+          const startTime = performance.now();
+
+          function tick(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            el.textContent = `${current}${suffix}`;
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+
+        if (statCounters.length > 0) {
+          if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+            statCounters.forEach(animateCounter);
+          } else {
+            const counterObserver = new IntersectionObserver(
+              (entries, observer) => {
+                entries.forEach((entry) => {
+                  if (!entry.isIntersecting) return;
+                  animateCounter(entry.target);
+                  observer.unobserve(entry.target);
+                });
+              },
+              { threshold: 0.4 },
+            );
+            statCounters.forEach((el) => counterObserver.observe(el));
+          }
+        }
+
+        // 3. Car Search Filtering
+        const searchForm = document.getElementById("navbarSearchForm");
+        const searchInput = document.getElementById("carSearchInput");
+        const carItems = document.querySelectorAll("#pills-all .car-card-item");
+        const noResultsEl = document.getElementById("noSearchResults");
+        const allCarsTabBtn = document.getElementById("pills-all-tab");
+
+        function filterCars(query) {
+          const normalized = query.trim().toLowerCase();
+          let visibleCount = 0;
+
+          carItems.forEach((item) => {
+            const searchableText = (
+              item.dataset.search || item.textContent
+            ).toLowerCase();
+            const match = !normalized || searchableText.includes(normalized);
+            item.classList.toggle("d-none", !match);
+            if (match) {
+              item.classList.add("is-visible");
+              visibleCount++;
+            }
+          });
+
+          if (noResultsEl) {
+            noResultsEl.classList.toggle("d-none", visibleCount > 0);
+          }
+        }
+
+        if (searchForm && searchInput) {
+          searchForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (allCarsTabBtn) {
+              bootstrap.Tab.getOrCreateInstance(allCarsTabBtn).show();
+            }
+            filterCars(searchInput.value);
+            document
+              .getElementById("products")
+              ?.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+              });
+          });
+
+          searchInput.addEventListener("input", () => {
+            filterCars(searchInput.value);
+          });
+        }
+
+        // 4. Newsletter Form Feedback
+        const newsletterForm = document.getElementById("newsletterForm");
+        const newsletterEmail = document.getElementById("newsletterEmail");
+        const newsletterMessage = document.getElementById("newsletterMessage");
+
+        if (newsletterForm && newsletterEmail && newsletterMessage) {
+          newsletterForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            newsletterMessage.textContent = `Thanks for subscribing with ${newsletterEmail.value}!`;
+            newsletterMessage.classList.remove("d-none");
+            newsletterForm.reset();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

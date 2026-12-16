@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | TurboX - Official Website</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="asset/css/style.css">
+
+    <style>
+        :root {
+            --tx-bg-primary: #070709;
+            --tx-bg-surface: #111216;
+            --tx-bg-elevated: #181a20;
+            --tx-gold: #ffc107;
+            --tx-gold-soft: rgba(255, 193, 7, 0.16);
+            --tx-border: rgba(255, 255, 255, 0.1);
+            --tx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--tx-bg-primary);
+            color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Progress Indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9800, #ffc107, #ffe082);
+            z-index: 1080;
+            transition: width 0.12s linear;
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+        }
+
+        /* Glassmorphic Navbar */
+        .tx-navbar {
+            background: rgba(17, 18, 22, 0.85) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--tx-border) !important;
+        }
+
+        /* Hero Header */
+        .tx-hero {
+            position: relative;
+            background:
+                radial-gradient(circle at 50% 10%, rgba(255, 193, 7, 0.14), transparent 55%),
+                linear-gradient(180deg, #121318 0%, #0b0c0f 100%);
+            border-bottom: 1px solid var(--tx-border);
+        }
+
+        .tx-hero h1 {
+            font-size: clamp(1.85rem, 4vw, 2.85rem);
+            letter-spacing: -0.02em;
+        }
+
+        /* Surface Cards */
+        .tx-panel {
+            background: linear-gradient(165deg, var(--tx-bg-elevated) 0%, var(--tx-bg-surface) 100%);
+            border: 1px solid var(--tx-border) !important;
+            border-radius: 1rem !important;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .cart-row-anim {
+            animation: rowEnter 0.4s var(--tx-ease) var(--stagger, 0ms) both;
+            transition: background-color 0.25s var(--tx-ease), opacity 0.25s var(--tx-ease), transform 0.25s var(--tx-ease);
+        }
+
+        .cart-row-anim:hover {
+            background-color: rgba(255, 193, 7, 0.04);
+        }
+
+        .cart-row-removing {
+            opacity: 0;
+            transform: translateX(18px);
+        }
+
+        @keyframes rowEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .vehicle-thumb {
+            width: 84px;
+            height: 58px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            border: 1px solid var(--tx-border);
+            flex-shrink: 0;
+            transition: transform 0.35s var(--tx-ease);
+        }
+
+        .cart-row-anim:hover .vehicle-thumb {
+            transform: scale(1.04);
+        }
+
+        .tx-btn {
+            transition: transform 0.2s var(--tx-ease), background-color 0.25s var(--tx-ease), color 0.25s var(--tx-ease), box-shadow 0.25s var(--tx-ease);
+        }
+
+        .tx-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .tx-btn:active {
+            transform: scale(0.96);
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        @media (max-width: 767.98px) {
+            .vehicle-thumb {
+                width: 68px;
+                height: 48px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .cart-row-anim,
+            .vehicle-thumb,
+            .tx-btn {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-light">
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark tx-navbar sticky-top py-2">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand text-warning fs-3 fw-bold" href="index.html">TurboX</a>
+        <div class="d-flex align-items-center gap-2">
+            <a href="products.html" class="btn btn-outline-warning btn-sm tx-btn px-3">
+                <i class="bi bi-arrow-left me-1"></i>
+                <span class="d-none d-sm-inline">Back to Fleet</span>
+                <span class="d-inline d-sm-none">Fleet</span>
+            </a>
+            <a href="cart.html" class="btn btn-warning btn-sm fw-bold position-relative px-3 text-dark" aria-current="page">
+                <i class="bi bi-cart3 me-1"></i> Cart
+                <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
+            </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="tx-hero py-4 py-md-5">
+      <div class="container text-center">
+        <span class="badge rounded-pill px-3 py-2 mb-2 text-warning" style="background: rgba(255, 193, 7, 0.12); border: 1px solid rgba(255, 193, 7, 0.35);">
+            Concierge Vehicle Allocation
+        </span>
+        <h1 class="fw-bold text-warning mb-2">Your Shopping <span class="text-light">Cart</span></h1>
+        <p class="text-secondary small mb-0 mx-auto" style="max-width: 540px;">
+            Review your selected vehicles, adjust quantities, and lock in concierge delivery before checkout.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cart Content Section -->
+    <section class="py-4 py-md-5">
+      <div class="container">
+        <div id="cart-content-area" class="row g-4 align-items-start">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout Confirmation Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-light border-secondary rounded-4">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-warning fw-bold" id="checkoutModalLabel">
+              <i class="bi bi-shield-check me-2"></i>Allocation Reservation
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body py-4" id="checkoutModalBody">
+            <!-- Filled dynamically -->
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Keep Reviewing</button>
+            <button type="button" id="confirmOrderBtn" class="btn btn-warning btn-sm fw-bold text-dark px-3">Confirm Reservation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-light border-top border-secondary py-4 text-center" style="background: var(--tx-bg-surface);">
+      <div class="container text-secondary small">
+        &copy; 2026 <a href="index.html" class="text-warning text-decoration-none">TurboX Official Website</a>. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const updateScrollProgress = () => {
+                if (!scrollProgress) return;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+                scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+            };
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
+            updateScrollProgress();
+
+            renderCart();
+        });
+
+        let deliveryMethod = 'enclosed'; // 'enclosed' or 'showroom'
+        let pendingGrandTotal = 0;
+
+        function getCartItems() {
+            try {
+                return JSON.parse(localStorage.getItem('turboXCartItems')) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCartItems(cart) {
+            localStorage.setItem('turboXCartItems', JSON.stringify(cart));
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            localStorage.setItem('turboXCartCount', totalCount);
+            updateGlobalBadge(totalCount);
+        }
+
+        function updateGlobalBadge(count) {
+            const badge = document.getElementById('cart-badge');
+            if (badge) {
+                badge.textContent = count;
+                badge.style.display = count > 0 ? 'inline-block' : 'none';
+            }
+        }
+
+        function parsePrice(priceStr) {
+            const parsed = parseFloat(String(priceStr || '0').replace(/[^0-9.-]+/g, ''));
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-content-area');
+            const cart = getCartItems();
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            updateGlobalBadge(totalCount);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12">
+                        <div class="tx-panel text-center py-5 px-4">
+                            <i class="bi bi-cart-x fs-1 text-warning mb-3 d-block"></i>
+                            <h3 class="text-light fw-bold mb-2">Your cart is currently empty.</h3>
+                            <p class="text-secondary small mb-4 mx-auto" style="max-width: 420px;">
+                                Explore sports coupes, luxury hybrids, SUVs, and electric flagships to start your build.
+                            </p>
+                            <a href="products.html" class="btn btn-warning fw-bold px-4 py-2 rounded-pill tx-btn text-dark">
+                                <i class="bi bi-speedometer2 me-1"></i> Explore Vehicle Fleet
+                            </a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let subtotalSum = 0;
+            const rowsHTML = cart.map((item, index) => {
+                const numericPrice = parsePrice(item.price);
+                const itemSubtotal = numericPrice * item.quantity;
+                subtotalSum += itemSubtotal;
+                const safeName = escapeHtml(item.name);
+                const safeBadge = escapeHtml(item.badge || 'Certified Vehicle');
+                const safeImage = escapeHtml(item.image);
+
+                return `
+                    <tr class="border-secondary cart-row-anim" data-index="${index}" style="--stagger: ${Math.min(index * 65, 320)}ms;">
+                        <td class="py-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="${safeImage}" alt="${safeName}" class="vehicle-thumb" loading="lazy">
+                                <div class="min-w-0">
+                                    <h6 class="text-warning mb-1 fw-bold text-truncate">${safeName}</h6>
+                                    <span class="badge rounded-pill text-light" style="background: rgba(255,255,255,0.08); font-size: 0.7rem;">
+                                        ${safeBadge}
+                                    </span>
+                                    <div class="text-secondary small d-sm-none mt-1">$${numericPrice.toLocaleString()} each</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-light d-none d-sm-table-cell">$${numericPrice.toLocaleString()}</td>
+                        <td>
+                            <div class="d-inline-flex align-items-center gap-1 bg-black rounded-pill p-1 border border-secondary">
+                                <button type="button" class="btn btn-dark btn-sm rounded-circle qty-btn tx-btn text-warning" data-action="dec" data-index="${index}" aria-label="Decrease quantity for ${safeName}">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <span class="px-2 fw-bold text-light small" style="min-width: 24px; text-align: center;">${item.quantity}</span>
+                                <button type="button" class="btn btn-dark btn-sm rounded-circle qty-btn tx-btn text-warning" data-action="inc" data-index="${index}" aria-label="Increase quantity for ${safeName}">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </td>
+                        <td class="text-warning fw-bold text-nowrap">$${itemSubtotal.toLocaleString()}</td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-2 px-md-3 tx-btn" data-action="remove" data-index="${index}" aria-label="Remove ${safeName}">
+                                <i class="bi bi-trash3"></i>
+                                <span class="d-none d-md-inline ms-1">Remove</span>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const tax = subtotalSum * 0.08;
+            const deliveryFee = deliveryMethod === 'enclosed' ? 1450 : 0;
+            const grandTotal = subtotalSum + tax + deliveryFee;
+            pendingGrandTotal = grandTotal;
+
+            container.innerHTML = `
+                <div class="col-12 col-xl-8">
+                    <div class="tx-panel p-3 p-md-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h4 class="text-warning fw-bold mb-0">
+                                Selected Vehicles <span class="badge bg-warning text-dark ms-1">${totalCount}</span>
+                            </h4>
+                            <button type="button" id="clearCartBtn" class="btn btn-outline-secondary btn-sm rounded-pill tx-btn">
+                                <i class="bi bi-x-circle me-1"></i> Clear All
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-borderless align-middle mb-0">
+                                <thead>
+                                    <tr class="border-bottom border-secondary text-secondary small text-uppercase">
+                                        <th>Vehicle</th>
+                                        <th class="d-none d-sm-table-cell">Unit Price</th>
+                                        <th>Qty</th>
+                                        <th>Subtotal</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rowsHTML}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-xl-4">
+                    <div class="tx-panel p-4 position-xl-sticky" style="top: 5.5rem;">
+                        <h4 class="text-warning fw-bold mb-3">Order Summary</h4>
+
+                        <div class="mb-3">
+                            <label class="form-label text-secondary small mb-2 d-block">Delivery Option</label>
+                            <div class="btn-group w-100" role="group" aria-label="Delivery options">
+                                <input type="radio" class="btn-check" name="deliveryOpt" id="delEnclosed" autocomplete="off" ${deliveryMethod === 'enclosed' ? 'checked' : ''}>
+                                <label class="btn btn-outline-warning btn-sm py-2" for="delEnclosed">
+                                    <i class="bi bi-truck me-1"></i> Enclosed ($1,450)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="deliveryOpt" id="delShowroom" autocomplete="off" ${deliveryMethod === 'showroom' ? 'checked' : ''}>
+                                <label class="btn btn-outline-warning btn-sm py-2" for="delShowroom">
+                                    <i class="bi bi-building me-1"></i> Showroom (Free)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2 text-secondary small">
+                            <span>Vehicles Subtotal</span>
+                            <span class="text-light fw-semibold">$${subtotalSum.toLocaleString()}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 text-secondary small">
+                            <span>Estimated Tax & Prep (8%)</span>
+                            <span class="text-light fw-semibold">$${tax.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 text-secondary small">
+                            <span>Delivery</span>
+                            <span class="text-light fw-semibold">${deliveryFee === 0 ? 'Complimentary' : '$' + deliveryFee.toLocaleString()}</span>
+                        </div>
+
+                        <hr class="border-secondary my-3">
+
+                        <div class="d-flex justify-content-between align-items-baseline mb-4">
+                            <span class="text-light fw-bold">Estimated Total</span>
+                            <span class="text-warning fw-bold fs-4">$${grandTotal.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                        </div>
+
+                        <button type="button" id="proceedCheckoutBtn" class="btn btn-warning w-100 fw-bold py-2 mb-2 rounded-3 tx-btn text-dark">
+                            <i class="bi bi-lock-fill me-1"></i> Proceed to Checkout
+                        </button>
+                        <a href="products.html" class="btn btn-outline-secondary w-100 btn-sm py-2 rounded-3 tx-btn">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            bindCartEvents(cart);
+        }
+
+        function bindCartEvents(cart) {
+            const container = document.getElementById('cart-content-area');
+
+            container.querySelectorAll('[data-action]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const action = btn.getAttribute('data-action');
+                    const index = parseInt(btn.getAttribute('data-index'), 10);
+                    if (Number.isNaN(index) || !cart[index]) return;
+
+                    if (action === 'inc') {
+                        cart[index].quantity += 1;
+                        saveCartItems(cart);
+                        renderCart();
+                    } else if (action === 'dec') {
+                        cart[index].quantity -= 1;
+                        if (cart[index].quantity <= 0) {
+                            cart.splice(index, 1);
+                        }
+                        saveCartItems(cart);
+                        renderCart();
+                    } else if (action === 'remove') {
+                        const row = btn.closest('tr');
+                        if (row) row.classList.add('cart-row-removing');
+                        setTimeout(() => {
+                            const updated = getCartItems();
+                            updated.splice(index, 1);
+                            saveCartItems(updated);
+                            renderCart();
+                        }, 200);
+                    }
+                });
+            });
+
+            const clearBtn = document.getElementById('clearCartBtn');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    saveCartItems([]);
+                    renderCart();
+                });
+            }
+
+            const delEnclosed = document.getElementById('delEnclosed');
+            const delShowroom = document.getElementById('delShowroom');
+            if (delEnclosed) {
+                delEnclosed.addEventListener('change', () => {
+                    deliveryMethod = 'enclosed';
+                    renderCart();
+                });
+            }
+            if (delShowroom) {
+                delShowroom.addEventListener('change', () => {
+                    deliveryMethod = 'showroom';
+                    renderCart();
+                });
+            }
+
+            const checkoutBtn = document.getElementById('proceedCheckoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', () => {
+                    const totalVehicles = cart.reduce((sum, item) => sum + item.quantity, 0);
+                    const modalBody = document.getElementById('checkoutModalBody');
+                    const deliveryText = deliveryMethod === 'enclosed'
+                        ? 'Enclosed White-Glove Delivery ($1,450)'
+                        : 'Showroom Pickup — 128 Auto Speedway Blvd, CA (Complimentary)';
+
+                    modalBody.innerHTML = `
+                        <p class="text-secondary small mb-3">You are reserving <strong>${totalVehicles}</strong> vehicle(s) with TurboX Concierge:</p>
+                        <div class="p-3 rounded-3 mb-3" style="background: rgba(255,255,255,0.04); border: 1px solid var(--tx-border);">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-secondary">Fulfillment</span>
+                                <span class="text-light text-end">${deliveryText}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top border-secondary">
+                                <span class="fw-bold text-light">Estimated Total</span>
+                                <span class="fw-bold text-warning fs-5">$${pendingGrandTotal.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                            </div>
+                        </div>
+                        <p class="text-secondary small mb-0">No charge occurs until a TurboX specialist confirms build availability.</p>
+                    `;
+
+                    const modalEl = document.getElementById('checkoutModal');
+                    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                    modal.show();
+                });
+            }
+
+            const confirmBtn = document.getElementById('confirmOrderBtn');
+            if (confirmBtn) {
+                confirmBtn.onclick = () => {
+                    saveCartItems([]);
+                    const modalEl = document.getElementById('checkoutModal');
+                    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                    modal.hide();
+                    renderCart();
+                };
+            }
+        }
+    </script>
+</body>
+</html>

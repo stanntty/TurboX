@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact TurboX | Performance Cars, SUVs &amp; EVs</title>
+    <link rel="stylesheet" href="asset/css/style.css" />
+    <style>
+      :root {
+        --bg-primary: #070709;
+        --bg-surface: #111216;
+        --bg-elevated: #181a20;
+        --text-primary: #f4f6f8;
+        --text-muted: #9aa4b2;
+        --accent-gold: #ffc107;
+        --accent-gold-hover: #ffca2c;
+        --accent-gold-soft: rgba(255, 193, 7, 0.14);
+        --border-subtle: rgba(255, 255, 255, 0.1);
+        --success-color: #2ecc71;
+        --error-color: #ff5c5c;
+        --radius-sm: 8px;
+        --radius-md: 14px;
+        --container-max: 1180px;
+        --tx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(100% - 2rem, var(--container-max));
+        margin-inline: auto;
+      }
+
+      /* Top Scroll Progress Indicator */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, #ff9800, #ffc107, #ffe082);
+        z-index: 1080;
+        transition: width 0.12s linear;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+      }
+
+      /* Navigation */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background-color: rgba(17, 18, 22, 0.86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        min-height: 72px;
+      }
+
+      .brand-logo {
+        font-size: 1.65rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: var(--accent-gold);
+        transition: transform 0.25s var(--tx-ease);
+      }
+
+      .brand-logo:hover {
+        transform: translateY(-1px);
+      }
+
+      .nav-toggle {
+        display: none;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        border-radius: var(--radius-sm);
+        padding: 0.45rem 0.75rem;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: border-color 0.25s var(--tx-ease), color 0.25s var(--tx-ease);
+      }
+
+      .nav-toggle:hover {
+        border-color: rgba(255, 193, 7, 0.5);
+        color: var(--accent-gold);
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        gap: 1.35rem;
+      }
+
+      .nav-link {
+        position: relative;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: color 0.25s var(--tx-ease);
+        padding: 10px 4px;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 4px;
+        width: 100%;
+        height: 2px;
+        background: var(--accent-gold);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s var(--tx-ease);
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--accent-gold);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      .nav-item-dropdown {
+        position: relative;
+      }
+
+      .dropdown-panel {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        min-width: 185px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        padding: 0.4rem;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+        transition: opacity 0.22s var(--tx-ease), transform 0.22s var(--tx-ease), visibility 0.22s;
+      }
+
+      .nav-item-dropdown.open .dropdown-panel {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .dropdown-panel a {
+        display: block;
+        padding: 0.55rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        color: var(--text-primary);
+        transition: background-color 0.2s var(--tx-ease), color 0.2s var(--tx-ease), transform 0.2s var(--tx-ease);
+      }
+
+      .dropdown-panel a:hover {
+        background-color: var(--bg-elevated);
+        color: var(--accent-gold);
+        transform: translateX(3px);
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .search-box input {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        border-radius: var(--radius-sm);
+        padding: 0.52rem 0.78rem;
+        font-size: 0.9rem;
+        width: 175px;
+        transition: border-color 0.25s var(--tx-ease), box-shadow 0.25s var(--tx-ease);
+      }
+
+      .search-box input:focus,
+      .form-control:focus,
+      .newsletter-form input:focus {
+        outline: none;
+        border-color: var(--accent-gold);
+        box-shadow: 0 0 0 3px var(--accent-gold-soft);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.7rem 1.35rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.25s var(--tx-ease), transform 0.2s var(--tx-ease), box-shadow 0.25s var(--tx-ease);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn-gold {
+        background-color: var(--accent-gold);
+        color: #070709;
+        box-shadow: 0 6px 20px rgba(255, 193, 7, 0.22);
+      }
+
+      .btn-gold:hover {
+        background-color: var(--accent-gold-hover);
+        box-shadow: 0 8px 24px rgba(255, 193, 7, 0.34);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--accent-gold);
+        border: 1px solid var(--accent-gold);
+        padding: 0.52rem 0.95rem;
+      }
+
+      .btn-outline:hover {
+        background-color: rgba(255, 193, 7, 0.14);
+      }
+
+      /* Hero Banner */
+      .page-hero {
+        position: relative;
+        padding: clamp(3.2rem, 6vw, 4.8rem) 0 clamp(2.6rem, 5vw, 3.6rem);
+        border-bottom: 1px solid var(--border-subtle);
+        background:
+          radial-gradient(circle at 50% 10%, rgba(255, 193, 7, 0.15), transparent 55%),
+          linear-gradient(180deg, #121318 0%, #0b0c0f 100%);
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--accent-gold);
+        background: rgba(255, 193, 7, 0.12);
+        border: 1px solid rgba(255, 193, 7, 0.35);
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        margin-bottom: 0.9rem;
+        animation: fadeSlideDown 0.65s var(--tx-ease) both;
+      }
+
+      .page-hero h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        animation: fadeSlideUp 0.7s var(--tx-ease) 0.08s both;
+      }
+
+      .page-hero p {
+        max-width: 640px;
+        margin: 0.95rem auto 0;
+        color: var(--text-muted);
+        font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+        animation: fadeSlideUp 0.7s var(--tx-ease) 0.16s both;
+      }
+
+      @keyframes fadeSlideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Main Contact Section */
+      .contact-section {
+        padding: clamp(2.5rem, 5vw, 4.25rem) 0;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.9fr;
+        gap: clamp(1.25rem, 3vw, 2rem);
+        align-items: start;
+      }
+
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+        transition:
+          opacity 0.6s var(--tx-ease) var(--stagger, 0ms),
+          transform 0.6s var(--tx-ease) var(--stagger, 0ms),
+          border-color 0.35s var(--tx-ease),
+          box-shadow 0.35s var(--tx-ease);
+        will-change: transform, opacity;
+      }
+
+      .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .panel {
+        background: linear-gradient(
+          165deg,
+          var(--bg-elevated) 0%,
+          var(--bg-surface) 100%
+        );
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: clamp(1.4rem, 3vw, 2.2rem);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      }
+
+      .panel:hover {
+        border-color: rgba(255, 193, 7, 0.32);
+        box-shadow:
+          0 18px 36px rgba(0, 0, 0, 0.55),
+          0 0 24px rgba(255, 193, 7, 0.08);
+      }
+
+      .panel h2 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+        color: var(--accent-gold);
+      }
+
+      .panel-lead {
+        margin: 0 0 1.75rem;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.15rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 0.42rem;
+      }
+
+      .form-control {
+        width: 100%;
+        background-color: var(--bg-primary);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        border-radius: var(--radius-sm);
+        padding: 0.72rem 0.9rem;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: border-color 0.25s var(--tx-ease), box-shadow 0.25s var(--tx-ease), background-color 0.25s var(--tx-ease);
+      }
+
+      textarea.form-control {
+        min-height: 135px;
+        resize: vertical;
+      }
+
+      .form-feedback {
+        margin-top: 1rem;
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.9rem;
+        display: none;
+        animation: fadeSlideUp 0.3s var(--tx-ease) both;
+      }
+
+      .form-feedback.success {
+        display: block;
+        background-color: rgba(46, 204, 113, 0.14);
+        border: 1px solid rgba(46, 204, 113, 0.45);
+        color: #c8f7dc;
+      }
+
+      .form-feedback.error {
+        display: block;
+        background-color: rgba(255, 92, 92, 0.14);
+        border: 1px solid rgba(255, 92, 92, 0.45);
+        color: #ffd1d1;
+      }
+
+      /* Showroom Info Card */
+      .info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.75rem;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .info-item {
+        padding: 0.95rem 1.05rem;
+        background-color: rgba(7, 7, 9, 0.55);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        transition: transform 0.25s var(--tx-ease), border-color 0.25s var(--tx-ease), background-color 0.25s var(--tx-ease);
+      }
+
+      .info-item:hover {
+        transform: translateX(4px);
+        border-color: rgba(255, 193, 7, 0.4);
+        background-color: rgba(255, 193, 7, 0.05);
+      }
+
+      .info-label {
+        display: block;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent-gold);
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .info-value {
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        word-break: break-word;
+      }
+
+      .hours-box {
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .hours-box h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+        color: var(--accent-gold);
+      }
+
+      .hours-box p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--bg-surface);
+        border-top: 1px solid var(--border-subtle);
+        padding: 3.5rem 0 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1.3fr;
+        gap: 2.5rem;
+      }
+
+      .footer-brand {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--accent-gold);
+        margin: 0 0 0.75rem;
+      }
+
+      .footer-col h4 {
+        margin: 0 0 0.9rem;
+        font-size: 1rem;
+        color: var(--accent-gold);
+      }
+
+      .footer-text,
+      .footer-links a {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .footer-links a {
+        display: inline-block;
+        transition: color 0.2s var(--tx-ease), transform 0.2s var(--tx-ease);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-gold);
+        transform: translateX(4px);
+      }
+
+      .newsletter-form {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.85rem;
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        min-width: 0;
+        background-color: var(--bg-primary);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        border-radius: var(--radius-sm);
+        padding: 0.58rem 0.78rem;
+        font-size: 0.9rem;
+        transition: border-color 0.25s var(--tx-ease), box-shadow 0.25s var(--tx-ease);
+      }
+
+      .footer-bottom {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 900px) {
+        .contact-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .nav-menu,
+        .search-box {
+          display: none;
+          width: 100%;
+        }
+
+        .nav-bar {
+          flex-wrap: wrap;
+          padding-block: 0.75rem;
+        }
+
+        .nav-bar.menu-open .nav-menu {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+          padding-top: 0.5rem;
+          animation: fadeSlideDown 0.25s var(--tx-ease) both;
+        }
+
+        .nav-bar.menu-open .search-box {
+          display: flex;
+          padding-top: 0.6rem;
+          animation: fadeSlideDown 0.28s var(--tx-ease) both;
+        }
+
+        .search-box input {
+          flex: 1;
+          width: auto;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .newsletter-form {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .search-box .btn,
+        .newsletter-form .btn {
+          width: auto;
+        }
+      }
+
+      /* Reduced Motion Accessibility */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .eyebrow,
+        .page-hero h1,
+        .page-hero p,
+        .reveal-item,
+        .panel,
+        .info-item,
+        .btn,
+        .nav-link::after,
+        .dropdown-panel,
+        .footer-links a {
+          animation: none !important;
+          transition: none !important;
+        }
+        .reveal-item {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-bar" id="navBar">
+        <a href="index.html" class="brand-logo">TurboX</a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          aria-label="Toggle navigation menu"
+        >
+          &#9776;
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item-dropdown" id="aboutDropdown">
+            <button
+              type="button"
+              class="nav-link"
+              id="aboutTrigger"
+              aria-expanded="false"
+              style="background: none; border: none; padding: 10px 4px; cursor: pointer;"
+            >
+              About &#9662;
+            </button>
+            <div class="dropdown-panel" role="menu">
+              <a href="about.html" role="menuitem">About Us</a>
+            </div>
+          </li>
+          <li><a href="products.html" class="nav-link">Our Products</a></li>
+          <li>
+            <a href="testimonials.html" class="nav-link">Client Testimonials</a>
+          </li>
+          <li>
+            <a href="contact.html" class="nav-link active" aria-current="page">
+              Contact
+            </a>
+          </li>
+        </ul>
+
+        <form class="search-box" id="navSearchForm" role="search">
+          <input
+            type="search"
+            id="navSearchInput"
+            placeholder="Search models..."
+            aria-label="Search vehicles"
+          />
+          <button type="submit" class="btn btn-outline">Search</button>
+        </form>
+      </div>
+    </header>
+
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Concierge &amp; Showroom</span>
+        <h1>Get in Touch with TurboX</h1>
+        <p>
+          Schedule a private test drive, inquire about custom performance
+          builds, or connect directly with our EV and sports car specialists.
+        </p>
+      </div>
+    </section>
+
+    <main class="contact-section">
+      <div class="container contact-grid">
+        <section class="panel reveal-item" style="--stagger: 0ms;" aria-labelledby="formHeading">
+          <h2 id="formHeading">Send a Direct Message</h2>
+          <p class="panel-lead">
+            Fill out the form below and a specialist will respond within one
+            business day.
+          </p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Full Name</label>
+                <input
+                  type="text"
+                  id="clientName"
+                  name="clientName"
+                  class="form-control"
+                  placeholder="Jordan Taylor"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="clientEmail">Email Address</label>
+                <input
+                  type="email"
+                  id="clientEmail"
+                  name="clientEmail"
+                  class="form-control"
+                  placeholder="jordan@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiryType">Department</label>
+              <select
+                id="inquiryType"
+                name="inquiryType"
+                class="form-control"
+              >
+                <option value="Test Drive">Book a Test Drive</option>
+                <option value="Vehicle Sales">Sports Cars, SUVs &amp; EVs</option>
+                <option value="Tuning & Service">Performance Tuning &amp; Service</option>
+                <option value="General">General Support</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="clientMessage">Message</label>
+              <textarea
+                id="clientMessage"
+                name="clientMessage"
+                class="form-control"
+                placeholder="Share the model you are interested in, preferred dates, or any questions..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold">Submit Inquiry</button>
+
+            <div
+              class="form-feedback"
+              id="contactFeedback"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </form>
+        </section>
+
+        <aside class="panel reveal-item" style="--stagger: 120ms;" aria-label="Showroom Information">
+          <h2>Flagship Showroom</h2>
+          <p class="panel-lead">
+            Experience our lineup in person or reach our team directly by phone.
+          </p>
+
+          <ul class="info-list">
+            <li class="info-item">
+              <span class="info-label">Location</span>
+              <span class="info-value">128 Auto Speedway Blvd, CA</span>
+            </li>
+            <li class="info-item">
+              <span class="info-label">Direct Line</span>
+              <span class="info-value">(555) 234-8910</span>
+            </li>
+            <li class="info-item">
+              <span class="info-label">Email</span>
+              <span class="info-value">concierge@turboxmotors.example</span>
+            </li>
+          </ul>
+
+          <div class="hours-box">
+            <h3>Showroom Hours</h3>
+            <p>
+              Monday – Saturday: 9:00 AM – 7:00 PM<br />
+              Sunday: 11:00 AM – 5:00 PM
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col reveal-item" style="--stagger: 0ms;">
+            <p class="footer-brand">TurboX</p>
+            <p class="footer-text">
+              Built for drivers who value high-performance sports cars, rugged
+              SUVs, and next-generation electric vehicles with transparent
+              service.
+            </p>
+          </div>
+
+          <div class="footer-col reveal-item" style="--stagger: 80ms;">
+            <h4>Navigation</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="products.html">Car Collection</a></li>
+              <li><a href="testimonials.html">Client Testimonials</a></li>
+              <li><a href="contact.html">Contact Support</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col reveal-item" style="--stagger: 160ms;">
+            <h4>Newsletter</h4>
+            <p class="footer-text">
+              Get alerts on new vehicle allocations, track events, and tuning
+              guides.
+            </p>
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+              <input
+                type="email"
+                id="newsletterEmail"
+                placeholder="you@example.com"
+                aria-label="Newsletter email address"
+                required
+              />
+              <button type="submit" class="btn btn-outline">Join</button>
+            </form>
+            <div
+              class="form-feedback"
+              id="newsletterFeedback"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          &copy; 2026 TurboX Official Website. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const navBar = document.getElementById("navBar");
+        const navToggle = document.getElementById("navToggle");
+        const aboutDropdown = document.getElementById("aboutDropdown");
+        const aboutTrigger = document.getElementById("aboutTrigger");
+        const contactForm = document.getElementById("contactForm");
+        const contactFeedback = document.getElementById("contactFeedback");
+        const newsletterForm = document.getElementById("newsletterForm");
+        const newsletterFeedback = document.getElementById("newsletterFeedback");
+        const navSearchForm = document.getElementById("navSearchForm");
+        const navSearchInput = document.getElementById("navSearchInput");
+        const scrollProgress = document.getElementById("scrollProgress");
+        const revealItems = Array.from(document.querySelectorAll(".reveal-item"));
+
+        // 1. Top Scroll Progress Bar
+        const updateScrollProgress = () => {
+          if (!scrollProgress) return;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+          scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        };
+        window.addEventListener("scroll", updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        // 2. Staggered Scroll Reveal Animations
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (prefersReducedMotion) {
+          revealItems.forEach((el) => el.classList.add("is-visible"));
+        } else {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+          );
+          revealItems.forEach((el) => observer.observe(el));
+        }
+
+        // 3. Mobile Nav & Dropdown Controls
+        navToggle.addEventListener("click", function () {
+          const isOpen = navBar.classList.toggle("menu-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        aboutTrigger.addEventListener("click", function (event) {
+          event.stopPropagation();
+          const isOpen = aboutDropdown.classList.toggle("open");
+          aboutTrigger.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", function (event) {
+          if (!aboutDropdown.contains(event.target)) {
+            aboutDropdown.classList.remove("open");
+            aboutTrigger.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            aboutDropdown.classList.remove("open");
+            aboutTrigger.setAttribute("aria-expanded", "false");
+            navBar.classList.remove("menu-open");
+            navToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        function showFeedback(el, type, message) {
+          el.className = "form-feedback " + type;
+          el.textContent = message;
+        }
+
+        const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+        contactForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const name = document.getElementById("clientName").value.trim();
+          const email = document.getElementById("clientEmail").value.trim();
+          const message = document.getElementById("clientMessage").value.trim();
+          const department = document.getElementById("inquiryType").value;
+
+          if (!name || !email || !message) {
+            showFeedback(
+              contactFeedback,
+              "error",
+              "Please fill in your name, email address, and message before submitting."
+            );
+            return;
+          }
+
+          if (!isValidEmail(email)) {
+            showFeedback(
+              contactFeedback,
+              "error",
+              "Please enter a valid email address so our specialist can reply."
+            );
+            return;
+          }
+
+          showFeedback(
+            contactFeedback,
+            "success",
+            `Thanks, ${name}. Your ${department.toLowerCase()} inquiry has been recorded and our team will reach out to ${email}.`
+          );
+          contactForm.reset();
+        });
+
+        newsletterForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const email = document.getElementById("newsletterEmail").value.trim();
+
+          if (!isValidEmail(email)) {
+            showFeedback(
+              newsletterFeedback,
+              "error",
+              "Please enter a valid email address."
+            );
+            return;
+          }
+
+          showFeedback(
+            newsletterFeedback,
+            "success",
+            `${email} is now subscribed to TurboX updates.`
+          );
+          newsletterForm.reset();
+        });
+
+        navSearchForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const query = navSearchInput.value.trim();
+          if (query) {
+            window.location.href =
+              "products.html?q=" + encodeURIComponent(query);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
