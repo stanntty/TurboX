@@ -141,7 +141,7 @@
       }
 
       /* Prevent iOS auto-zoom on input focus (requires >= 16px font-size on mobile) */
-      @media (max-width: 767.98px) {
+      @media (max-width: 789.98px) {
         #carSearchInput {
           font-size: 16px !important;
           min-height: 44px;
@@ -251,7 +251,7 @@
       .hero-cta-group .btn {
         width: 100%;
       }
-      @media (min-width: 576px) {
+      @media (min-width: 338px) {
         .hero-cta-group .btn {
           width: auto;
         }
@@ -287,7 +287,7 @@
         padding-right: 0.75rem;
       }
 
-      @media (min-width: 576px) {
+      @media (min-width: 798px) {
         .tabs-scroll-wrapper {
           margin-left: 0;
           margin-right: 0;
@@ -1425,84 +1425,91 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-light border-top border-secondary pt-5 pb-4">
-      <div class="container">
-        <div class="row g-4 text-center text-sm-start">
-          <div class="col-12 col-md-5">
-            <a
-              class="text-warning fs-3 fw-bold text-decoration-none d-inline-block mb-2"
-              href="index.html"
-              >TurboX</a
-            >
-            <p class="text-secondary small mb-0">
-              Your premier destination for high-performance sports cars, luxury
+   <footer
+      class="text-light border-top border-secondary py-5"
+      style="background: var(--tx-bg-surface)"
+    >
+      <div class="container py-3 py-md-4">
+        <div class="row g-4 justify-content-between">
+          <div class="col-12 col-md-4">
+            <h3 class="text-warning fw-bold fs-3 mb-3">TurboX</h3>
+            <p class="text-secondary small mb-3">
+              Your premier destination for high-performance sports cars, rugged
               SUVs, and next-generation electric vehicles.
+            </p>
+            <p class="text-warning small mb-0 fw-bold">
+              <i class="bi bi-geo-alt-fill me-1"></i> Showroom: 128 Auto
+              Speedway Blvd, CA
             </p>
           </div>
           <div class="col-6 col-md-3">
-            <h6 class="text-warning fw-bold mb-3">Quick Links</h6>
-            <ul class="list-unstyled small mb-0">
-              <li>
+            <h5 class="text-warning fw-bold mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
                 <a
                   href="index.html"
                   class="text-secondary text-decoration-none footer-link"
                   >Home</a
                 >
               </li>
-              <li>
+              <li class="mb-2">
                 <a
                   href="about.html"
                   class="text-secondary text-decoration-none footer-link"
                   >About Us</a
                 >
               </li>
-              <li>
+              <li class="mb-2">
                 <a
                   href="products.html"
                   class="text-secondary text-decoration-none footer-link"
-                  >Our Products</a
+                  >Car Collection</a
                 >
               </li>
-              <li>
+              <li class="mb-2">
+                <a
+                  href="testimonials.html"
+                  class="text-secondary text-decoration-none footer-link"
+                  >Client testimonials</a
+                >
+              </li>
+              <li class="mb-2">
                 <a
                   href="contact.html"
                   class="text-secondary text-decoration-none footer-link"
-                  >Contact</a
+                  >Contact Support</a
                 >
               </li>
             </ul>
           </div>
-          <div class="col-6 col-md-4">
-            <h6 class="text-warning fw-bold mb-3">Categories</h6>
-            <ul class="list-unstyled small mb-0">
-              <li>
-                <a
-                  href="#products"
-                  class="text-secondary text-decoration-none footer-link"
-                  >Sports Cars</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#products"
-                  class="text-secondary text-decoration-none footer-link"
-                  >Luxury SUVs</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#products"
-                  class="text-secondary text-decoration-none footer-link"
-                  >Electric Vehicles</a
-                >
-              </li>
-            </ul>
+          <div class="col-12 col-md-4">
+            <h5 class="text-warning fw-bold mb-3">Stay Updated</h5>
+            <p class="text-secondary small mb-3">
+              Subscribe for exclusive vehicle drops and special offers.
+            </p>
+            <form class="d-flex flex-column flex-sm-row gap-2">
+              <input
+                type="email"
+                class="form-control bg-dark text-warning border-secondary"
+                placeholder="Enter your email"
+                aria-label="Email"
+                required
+              />
+              <button class="btn btn-outline-warning text-nowrap" type="submit">
+                Subscribe
+              </button>
+            </form>
           </div>
         </div>
         <hr class="border-secondary my-4" />
-        <p class="text-center text-secondary small mb-0">
-          &copy; 2026 TurboX Automotive. All rights reserved.
-        </p>
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start text-secondary small">
+            &copy; 2026
+            <a href="index.html" class="text-warning text-decoration-none"
+              >TurboX Official Website</a
+            >. All rights reserved.
+          </div>
+        </div>
       </div>
     </footer>
 
