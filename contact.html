@@ -136,6 +136,7 @@
         font-weight: 500;
         transition: color 0.25s var(--tx-ease);
         padding: 10px 4px;
+        transition: 0.3s;
       }
 
       .nav-link::after {
@@ -149,6 +150,10 @@
         transform: scaleX(0);
         transform-origin: right;
         transition: transform 0.3s var(--tx-ease);
+      }
+
+      .nav-link:hover{
+        transform: translateY(-6px);
       }
 
       .nav-link:hover,
@@ -188,16 +193,16 @@
         transform: translateY(0);
       }
 
-      .dropdown-panel a {
+      .nav-link ,.dropdown-panel a {
         display: block;
         padding: 0.55rem 0.75rem;
         border-radius: 6px;
         font-size: 0.9rem;
-        color: var(--text-primary);
+        color: var(--text-muted);
         transition: background-color 0.2s var(--tx-ease), color 0.2s var(--tx-ease), transform 0.2s var(--tx-ease);
       }
 
-      .dropdown-panel a:hover {
+      .dropdown-panel .nav-link a:hover {
         background-color: var(--bg-elevated);
         color: var(--accent-gold);
         transform: translateX(3px);
