@@ -6,18 +6,28 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
+    <meta
+      name="description"
+      content="TurboX — Performance sports cars, rugged SUVs, and next-generation electric vehicles."
+    />
     <title>TurboX | Official Website</title>
-    <!-- Bootstrap 5.3 CSS -->
+
+    <!-- Bootstrap 5 CSS -->
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
       crossorigin="anonymous"
     />
     <!-- Bootstrap Icons -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
     <link rel="stylesheet" href="asset/css/style.css" />
     <style>
@@ -60,7 +70,6 @@
         background-color: var(--tbx-black) !important;
       }
 
-      /* Prevent flex/grid children from forcing horizontal scroll on ultra-narrow viewports */
       .row > [class*="col-"],
       .card-body,
       .navbar-collapse,
@@ -85,17 +94,29 @@
         box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
       }
 
-      /* Glassmorphic Navbar */
+      /* Navbar */
       .navbar {
         min-height: var(--tbx-nav-h);
-        background: rgba(17, 18, 22, 0.95) !important;
+        background: rgba(17, 18, 22, 0.92) !important;
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         border-bottom: 1px solid var(--tbx-border) !important;
+        transition:
+          background-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .navbar.is-scrolled {
+        background: rgba(7, 7, 9, 0.97) !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
       }
 
       .navbar-brand {
         font-size: clamp(1.25rem, 4vw, 1.75rem);
+        transition: transform 0.25s var(--tbx-ease);
+      }
+      .navbar-brand:hover {
+        transform: scale(1.04);
       }
 
       .navbar-toggler {
@@ -145,7 +166,6 @@
         }
       }
 
-      /* Prevent iOS auto-zoom on input focus */
       @media (max-width: 991.98px) {
         #carSearchInput,
         footer input[type="email"] {
@@ -163,7 +183,7 @@
         outline: none;
       }
 
-      /* Hero Section */
+      /* Hero Section + Staggered Entrance */
       .hero {
         position: relative;
         min-height: clamp(460px, 78svh, 820px);
@@ -172,10 +192,57 @@
         background:
           radial-gradient(
             circle at 75% 25%,
-            rgba(255, 193, 7, 0.14),
+            rgba(255, 193, 7, 0.16),
             transparent 52%
           ),
           linear-gradient(180deg, #121318 0%, #090a0d 100%);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          115deg,
+          transparent 35%,
+          rgba(255, 193, 7, 0.05) 50%,
+          transparent 65%
+        );
+        transform: translateX(-100%);
+        animation: heroSweep 7s var(--tbx-ease) infinite;
+        pointer-events: none;
+      }
+
+      @keyframes heroSweep {
+        0%,
+        70% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .hero-stagger {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: heroFadeUp 0.75s var(--tbx-ease) forwards;
+      }
+      .hero-stagger:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .hero-stagger:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .hero-stagger:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+
+      @keyframes heroFadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       .hero-badge {
@@ -199,11 +266,26 @@
       }
 
       .hero-car-float {
-        animation: heroFloat 4.5s ease-in-out infinite;
+        opacity: 0;
+        animation:
+          heroImgEnter 0.9s var(--tbx-ease) 0.18s forwards,
+          heroFloat 4.5s ease-in-out 1.08s infinite;
         filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.65));
         max-height: clamp(180px, 42svh, 480px);
         width: 100%;
         object-fit: contain;
+        will-change: transform;
+      }
+
+      @keyframes heroImgEnter {
+        from {
+          opacity: 0;
+          transform: translateX(28px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
       }
 
       @keyframes heroFloat {
@@ -212,7 +294,7 @@
           transform: translateY(0px) scale(1);
         }
         50% {
-          transform: translateY(-8px) scale(1.012);
+          transform: translateY(-9px) scale(1.015);
         }
       }
 
@@ -221,12 +303,14 @@
           text-shadow: 0 0 10px rgba(255, 193, 7, 0.2);
         }
         100% {
-          text-shadow: 0 0 24px rgba(255, 193, 7, 0.55);
+          text-shadow: 0 0 26px rgba(255, 193, 7, 0.6);
         }
       }
 
-      /* Buttons tactile hover & touch target sizing */
+      /* Buttons */
       .btn {
+        position: relative;
+        overflow: hidden;
         min-height: 44px;
         display: inline-flex;
         align-items: center;
@@ -247,12 +331,12 @@
           transform: translateY(-2px);
         }
         .btn-warning:hover {
-          box-shadow: 0 8px 22px var(--tbx-gold-glow);
+          box-shadow: 0 8px 24px var(--tbx-gold-glow);
         }
       }
 
       .btn:active {
-        transform: translateY(0px) scale(0.98);
+        transform: translateY(0px) scale(0.97);
       }
 
       .hero-cta-group .btn {
@@ -282,11 +366,11 @@
         .stat-box:hover {
           transform: translateY(-4px);
           border-color: var(--tbx-gold) !important;
-          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+          box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
         }
       }
 
-      /* Category tabs: horizontal swipe on small screens, centered wrap on md+ */
+      /* Category tabs */
       .tabs-scroll-wrapper {
         position: relative;
         margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
@@ -345,9 +429,10 @@
         box-shadow: 0 6px 18px var(--tbx-gold-glow);
       }
 
-      /* Vehicle cards with aspect-ratio media */
+      /* Vehicle cards + Specular Glare */
       .car-card-item .card,
       .tab-pane .card {
+        position: relative;
         background: linear-gradient(
           165deg,
           var(--tbx-elevated) 0%,
@@ -362,28 +447,50 @@
           box-shadow 0.35s var(--tbx-ease);
       }
 
+      .car-card-item .card::after,
+      .tab-pane .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          380px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+          rgba(255, 193, 7, 0.14),
+          transparent 60%
+        );
+        transition: opacity 0.25s ease;
+      }
+
+      @media (hover: hover) {
+        .car-card-item .card:hover::after,
+        .tab-pane .card:hover::after {
+          opacity: 1;
+        }
+      }
+
       .car-card-item .card-img-top,
       .tab-pane .card-img-top {
         aspect-ratio: 16 / 10;
         width: 100%;
         height: auto;
         object-fit: cover;
-        transition: transform 0.5s var(--tbx-ease);
+        transition: transform 0.55s var(--tbx-ease);
       }
 
       @media (hover: hover) {
         .car-card-item .card:hover,
         .tab-pane .card:hover {
-          transform: translateY(-6px);
-          border-color: rgba(255, 193, 7, 0.5) !important;
+          transform: translateY(-7px);
+          border-color: rgba(255, 193, 7, 0.55) !important;
           box-shadow:
-            0 16px 32px rgba(0, 0, 0, 0.65),
-            0 0 24px rgba(255, 193, 7, 0.12);
+            0 18px 34px rgba(0, 0, 0, 0.65),
+            0 0 26px rgba(255, 193, 7, 0.14);
         }
 
         .car-card-item .card:hover .card-img-top,
         .tab-pane .card:hover .card-img-top {
-          transform: scale(1.05);
+          transform: scale(1.06);
         }
       }
 
@@ -397,18 +504,23 @@
         }
       }
 
-      .tab-pane.fade {
-        transition:
-          opacity 0.3s ease,
-          transform 0.35s var(--tbx-ease);
-        transform: translateY(10px);
+      /* Smooth tab pane enter */
+      .tab-pane.tab-entering {
+        animation: tabReveal 0.36s var(--tbx-ease) both;
       }
 
-      .tab-pane.fade.show {
-        transform: translateY(0);
+      @keyframes tabReveal {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
-      /* Accordion styling */
+      /* Accordion */
       .accordion-item {
         border-color: var(--tbx-gold-glow) !important;
       }
@@ -432,6 +544,7 @@
         box-shadow: none;
       }
 
+      /* Footer */
       footer.tbx-footer {
         background: var(--tbx-surface);
         padding-bottom: calc(3rem + env(safe-area-inset-bottom));
@@ -452,12 +565,37 @@
         }
       }
 
+      /* Scroll-to-Top FAB */
+      .scroll-top-btn {
+        position: fixed;
+        right: 1.25rem;
+        bottom: calc(1.25rem + env(safe-area-inset-bottom));
+        width: 46px;
+        height: 46px;
+        border-radius: 999px;
+        z-index: 1060;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(14px) scale(0.92);
+        transition:
+          opacity 0.28s var(--tbx-ease),
+          transform 0.28s var(--tbx-ease),
+          visibility 0.28s ease;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      }
+
+      .scroll-top-btn.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+
       /* Scroll Reveal System */
       .reveal,
       .reveal-left,
       .reveal-right {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(20px);
         transition:
           opacity 0.65s var(--tbx-ease),
           transform 0.65s var(--tbx-ease);
@@ -465,10 +603,10 @@
 
       @media (min-width: 992px) {
         .reveal-left {
-          transform: translateX(-24px);
+          transform: translateX(-26px);
         }
         .reveal-right {
-          transform: translateX(24px);
+          transform: translateX(26px);
         }
       }
 
@@ -483,8 +621,11 @@
         html {
           scroll-behavior: auto;
         }
+        .hero::before,
+        .hero-stagger,
         .hero-car-float,
-        .tbx-span {
+        .tbx-span,
+        .tab-pane.tab-entering {
           animation: none !important;
           opacity: 1 !important;
           transform: none !important;
@@ -497,7 +638,8 @@
         .car-card-item .card-img-top,
         .tab-pane .card-img-top,
         .btn,
-        .stat-box {
+        .stat-box,
+        .scroll-top-btn {
           opacity: 1 !important;
           transform: none !important;
           transition: none !important;
@@ -510,7 +652,10 @@
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top py-2">
+    <nav
+      id="mainNavbar"
+      class="navbar navbar-expand-lg navbar-dark bg-dark animate__animated animate__fadeInDown border-bottom border-secondary sticky-top py-2"
+    >
       <div class="container-fluid px-3 px-xl-4">
         <a class="navbar-brand text-warning fw-bold" href="index.html">TurboX</a>
 
@@ -603,7 +748,7 @@
               <span>Search</span>
             </button>
           </form>
-        </div>
+        </div>  
       </div>
     </nav>
 
@@ -616,7 +761,7 @@
             class="col-12 col-md-7 col-lg-6 my-1 my-lg-4 order-2 order-md-1 text-center text-md-start"
           >
             <span
-              class="badge rounded-pill px-3 py-2 mb-2 mb-md-3 text-warning hero-badge"
+              class="badge rounded-pill px-3 py-2 mb-2 mb-md-3 text-warning hero-badge hero-stagger"
               style="
                 background: rgba(255, 193, 7, 0.12);
                 border: 1px solid rgba(255, 193, 7, 0.35);
@@ -624,15 +769,17 @@
             >
               Performance &bull; Luxury &bull; Electric
             </span>
-            <h1 class="tbx-h1 text-light fw-bold">
+            <h1 class="tbx-h1 text-light fw-bold hero-stagger">
               Get best quality cars, welcome to
               <span class="tbx-span text-warning">TurboX</span>
             </h1>
-            <p class="hero-p text-warning fs-6 fs-sm-5 mt-2 mt-md-3 mb-0">
+            <p
+              class="hero-p text-warning fs-6 fs-sm-5 mt-2 mt-md-3 mb-0 hero-stagger"
+            >
               A place for every car buyer
             </p>
             <div
-              class="hero-cta-group mt-3 mt-md-4 d-flex flex-column flex-sm-row justify-content-center justify-content-md-start gap-2 gap-sm-3"
+              class="hero-cta-group mt-3 mt-md-4 d-flex flex-column flex-sm-row justify-content-center justify-content-md-start gap-2 gap-sm-3 hero-stagger"
             >
               <a
                 href="#products"
@@ -693,7 +840,7 @@
               performance and accessibility.
             </p>
             <div class="row g-2 g-sm-3 mt-3">
-              <div class="col-12 col-xs-6 col-sm-6">
+              <div class="col-6">
                 <div
                   class="p-3 p-sm-4 border border-secondary rounded bg-black stat-box h-100 text-center text-sm-start"
                 >
@@ -702,12 +849,12 @@
                     data-count="500"
                     data-suffix="+"
                   >
-                    500+
+                    0+
                   </h4>
                   <p class="text-secondary mb-0 small">Vehicles Delivered</p>
                 </div>
               </div>
-              <div class="col-12 col-xs-6 col-sm-6">
+              <div class="col-6">
                 <div
                   class="p-3 p-sm-4 border border-secondary rounded bg-black stat-box h-100 text-center text-sm-start"
                 >
@@ -716,7 +863,7 @@
                     data-count="100"
                     data-suffix="%"
                   >
-                    100%
+                    0%
                   </h4>
                   <p class="text-secondary mb-0 small">Quality Inspected</p>
                 </div>
@@ -902,7 +1049,7 @@
           </button>
         </div>
 
-        <!-- Tab Content (rendered from single inventory source) -->
+        <!-- Tab Content -->
         <div class="tab-content" id="pills-tabContent">
           <div
             class="tab-pane fade show active"
@@ -910,7 +1057,10 @@
             role="tabpanel"
             aria-labelledby="pills-all-tab"
           >
-            <div class="row g-3 g-md-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4" id="grid-all"></div>
+            <div
+              class="row g-3 g-md-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4"
+              id="grid-all"
+            ></div>
           </div>
           <div
             class="tab-pane fade"
@@ -918,7 +1068,10 @@
             role="tabpanel"
             aria-labelledby="pills-sports-tab"
           >
-            <div class="row g-3 g-md-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4" id="grid-sports"></div>
+            <div
+              class="row g-3 g-md-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4"
+              id="grid-sports"
+            ></div>
           </div>
           <div
             class="tab-pane fade"
@@ -926,7 +1079,10 @@
             role="tabpanel"
             aria-labelledby="pills-suv-tab"
           >
-            <div class="row g-3 g-md-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4" id="grid-suv"></div>
+            <div
+              class="row g-3 g-md-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4"
+              id="grid-suv"
+            ></div>
           </div>
           <div
             class="tab-pane fade"
@@ -934,7 +1090,10 @@
             role="tabpanel"
             aria-labelledby="pills-electric-tab"
           >
-            <div class="row g-3 g-md-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4" id="grid-electric"></div>
+            <div
+              class="row g-3 g-md-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4"
+              id="grid-electric"
+            ></div>
           </div>
         </div>
       </div>
@@ -944,7 +1103,7 @@
     <footer class="tbx-footer text-light border-top border-secondary pt-5">
       <div class="container-xxl py-3 py-md-4">
         <div class="row g-4 justify-content-between">
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-4 reveal">
             <h3 class="text-warning fw-bold fs-3 mb-3">TurboX</h3>
             <p class="text-secondary small mb-3">
               Your premier destination for high-performance sports cars, rugged
@@ -955,7 +1114,7 @@
               128 Auto Speedway Blvd, CA
             </p>
           </div>
-          <div class="col-12 col-sm-6 col-md-3">
+          <div class="col-12 col-sm-6 col-md-3 reveal" data-delay="90">
             <h5 class="text-warning fw-bold mb-3">Quick Links</h5>
             <ul class="list-unstyled">
               <li class="mb-2">
@@ -995,12 +1154,15 @@
               </li>
             </ul>
           </div>
-          <div class="col-12 col-sm-6 col-md-4">
+          <div class="col-12 col-sm-6 col-md-4 reveal" data-delay="180">
             <h5 class="text-warning fw-bold mb-3">Stay Updated</h5>
             <p class="text-secondary small mb-3">
               Subscribe for exclusive vehicle drops and special offers.
             </p>
-            <form class="d-flex flex-column flex-sm-row gap-2" id="newsletterForm">
+            <form
+              class="d-flex flex-column flex-sm-row gap-2"
+              id="newsletterForm"
+            >
               <input
                 type="email"
                 class="form-control bg-dark text-warning border-secondary"
@@ -1021,7 +1183,9 @@
         </div>
         <hr class="border-secondary my-4" />
         <div class="row align-items-center">
-          <div class="col-12 col-md-6 text-center text-md-start text-secondary small">
+          <div
+            class="col-12 col-md-6 text-center text-md-start text-secondary small"
+          >
             &copy; 2026
             <a href="index.html" class="text-warning text-decoration-none"
               >TurboX Official Website</a
@@ -1031,15 +1195,29 @@
       </div>
     </footer>
 
-    <!-- Bootstrap 5.3 JS Bundle -->
+    <!-- Scroll-to-Top Button -->
+    <button
+      type="button"
+      id="scrollTopBtn"
+      class="btn btn-warning text-dark scroll-top-btn"
+      aria-label="Scroll back to top"
+    >
+      <i class="bi bi-arrow-up fw-bold" aria-hidden="true"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS Bundle -->
     <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
       crossorigin="anonymous"
     ></script>
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
         const CARS = [
           {
             id: "viper-gt",
@@ -1135,50 +1313,88 @@
 
         if (grids.all) {
           grids.all.innerHTML = CARS.map((car, i) =>
-            createCardHTML(car, (i % 3) * 90)
+            createCardHTML(car, (i % 4) * 80)
           ).join("");
         }
         ["sports", "suv", "electric"].forEach((cat) => {
           if (grids[cat]) {
             const list = CARS.filter((c) => c.category === cat);
             grids[cat].innerHTML = list
-              .map((car, i) => createCardHTML(car, i * 90))
+              .map((car, i) => createCardHTML(car, i * 85))
               .join("");
           }
         });
 
-        // 1. Scroll Progress Bar
+        // 1. Scroll Progress, Navbar Depth & Scroll-to-Top
         const progressBar = document.getElementById("scrollProgress");
-        const updateProgress = () => {
+        const navbar = document.getElementById("mainNavbar");
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        const updateScrollUI = () => {
           const scrollTop = window.scrollY;
           const docHeight =
             document.documentElement.scrollHeight - window.innerHeight;
           const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
           if (progressBar) progressBar.style.width = `${progress}%`;
+          if (navbar) navbar.classList.toggle("is-scrolled", scrollTop > 24);
+          if (scrollTopBtn)
+            scrollTopBtn.classList.toggle("is-visible", scrollTop > 420);
         };
-        window.addEventListener("scroll", updateProgress, { passive: true });
-        updateProgress();
+        window.addEventListener("scroll", updateScrollUI, { passive: true });
+        updateScrollUI();
 
-        // 2. Scroll Reveal
-        const revealEls = document.querySelectorAll(
-          ".reveal, .reveal-left, .reveal-right"
-        );
+        scrollTopBtn?.addEventListener("click", () => {
+          window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "auto" : "smooth",
+          });
+        });
+
+        // 2. Scroll Reveal (runs AFTER card injection so cards actually animate)
         const revealObserver = new IntersectionObserver(
           (entries, observer) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const delay = entry.target.getAttribute("data-delay");
-                if (delay) entry.target.style.transitionDelay = `${delay}ms`;
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
+              if (!entry.isIntersecting) return;
+              const delay = entry.target.getAttribute("data-delay");
+              if (delay && !reducedMotion) {
+                entry.target.style.transitionDelay = `${delay}ms`;
               }
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+          { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
         );
-        revealEls.forEach((el) => revealObserver.observe(el));
 
-        // 3. Stat Counters
+        const observeReveals = (root = document) => {
+          root
+            .querySelectorAll(".reveal, .reveal-left, .reveal-right")
+            .forEach((el) => {
+              if (!el.classList.contains("is-visible")) {
+                revealObserver.observe(el);
+              }
+            });
+        };
+        observeReveals();
+
+        // 3. Pointer-Driven Specular Glare on Cards
+        if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
+          document.querySelectorAll(".tab-pane .card").forEach((card) => {
+            card.addEventListener("pointermove", (e) => {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty(
+                "--glare-x",
+                `${((e.clientX - rect.left) / rect.width) * 100}%`
+              );
+              card.style.setProperty(
+                "--glare-y",
+                `${((e.clientY - rect.top) / rect.height) * 100}%`
+              );
+            });
+          });
+        }
+
+        // 4. Eased Stat Counters
         const counters = document.querySelectorAll("[data-count]");
         const counterObserver = new IntersectionObserver(
           (entries, observer) => {
@@ -1188,25 +1404,30 @@
               const target = parseInt(el.getAttribute("data-count"), 10);
               if (Number.isNaN(target)) return;
               const suffix = el.getAttribute("data-suffix") || "";
-              let current = 0;
-              const step = Math.max(1, Math.ceil(target / 40));
-              const timer = setInterval(() => {
-                current += step;
-                if (current >= target) {
-                  el.textContent = `${target}${suffix}`;
-                  clearInterval(timer);
-                } else {
-                  el.textContent = `${current}${suffix}`;
-                }
-              }, 25);
+
+              if (reducedMotion) {
+                el.textContent = `${target}${suffix}`;
+                observer.unobserve(el);
+                return;
+              }
+
+              const duration = 1100;
+              const start = performance.now();
+              const tick = (now) => {
+                const t = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = `${Math.round(target * eased)}${suffix}`;
+                if (t < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
               observer.unobserve(el);
             });
           },
-          { threshold: 0.5 }
+          { threshold: 0.4 }
         );
         counters.forEach((c) => counterObserver.observe(c));
 
-        // 4. Cross-Tab Live Car Search
+        // 5. Cross-Tab Live Car Search + Tab Enter Animation
         const searchForm = document.getElementById("navbarSearchForm");
         const searchInput = document.getElementById("carSearchInput");
         const noCarsMessage = document.getElementById("noCarsMessage");
@@ -1222,7 +1443,10 @@
             ).toLowerCase();
             const match = !query || haystack.includes(query);
             card.classList.toggle("d-none", !match);
-            if (match) count++;
+            if (match) {
+              card.classList.add("is-visible");
+              count++;
+            }
           });
           return count;
         };
@@ -1241,7 +1465,8 @@
             const allMatches = countMatchesInPane(allPane, query);
             if (allMatches > 0) {
               const allTabBtn = document.getElementById("pills-all-tab");
-              if (allTabBtn) bootstrap.Tab.getOrCreateInstance(allTabBtn).show();
+              if (allTabBtn)
+                bootstrap.Tab.getOrCreateInstance(allTabBtn).show();
               visibleCount = allMatches;
             }
           }
@@ -1257,7 +1482,7 @@
             filterCars(searchInput.value, { allowTabSwitch: true });
             document
               .getElementById("products")
-              ?.scrollIntoView({ behavior: "smooth" });
+              ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
             if (navCollapse && navCollapse.classList.contains("show")) {
               bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
             }
@@ -1278,12 +1503,22 @@
         document
           .querySelectorAll('#pills-tab button[data-bs-toggle="pill"]')
           .forEach((tabBtn) => {
-            tabBtn.addEventListener("shown.bs.tab", () => {
-              if (searchInput) filterCars(searchInput.value);
+            tabBtn.addEventListener("shown.bs.tab", (e) => {
+              const targetId = e.target.getAttribute("data-bs-target");
+              const pane = targetId ? document.querySelector(targetId) : null;
+              if (pane && !reducedMotion) {
+                pane.classList.remove("tab-entering");
+                void pane.offsetWidth;
+                pane.classList.add("tab-entering");
+              }
+              observeReveals(pane || document);
+              if (searchInput) {
+                filterCars(searchInput.value, { allowTabSwitch: false });
+              }
             });
           });
 
-        // 5. Newsletter feedback
+        // 6. Newsletter feedback
         const newsletterForm = document.getElementById("newsletterForm");
         const newsletterStatus = document.getElementById("newsletterStatus");
         if (newsletterForm && newsletterStatus) {

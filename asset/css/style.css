@@ -8,9 +8,16 @@
     padding: 120px;
 }
 
+html{
+  scroll-behavior: smooth;
+}
+
 .nav-link.active{
     background-color: gold !important;
     color: black !important;
+    padding: 10px;
+    box-shadow: 5px 5px 5px gold;
+    border-radius: 5px;
 }
 
         /* Custom smooth hover and transition effects */
